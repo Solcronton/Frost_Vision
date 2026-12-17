@@ -1,0 +1,5349 @@
+{
+  "threshold_m": 200,
+  "stations": [
+    {
+      "id": "42492099999",
+      "name": "Patna"
+    },
+    {
+      "id": "42181099999",
+      "name": "Delhi"
+    }
+  ],
+  "metrics": [
+    {
+      "station": "42492099999",
+      "horizon_h": 1,
+      "n": 1394,
+      "positive_n": 25,
+      "persistence_mae": 567.07604,
+      "model_mae": 503.593252,
+      "rmse": 728.216121,
+      "r2": 0.709741,
+      "brier": 0.008422,
+      "persistence_brier": 0.008608,
+      "f1": 0.731707,
+      "pr_auc": 0.723393,
+      "coverage": 0.843615,
+      "mean_interval_width": 1993.376597,
+      "validation_importance": [
+        {
+          "feature": "vis_m",
+          "mae_increase_m": 339.040666
+        },
+        {
+          "feature": "vis_lag2",
+          "mae_increase_m": 196.219399
+        },
+        {
+          "feature": "vis_mean3",
+          "mae_increase_m": 173.323923
+        },
+        {
+          "feature": "hr_cos",
+          "mae_increase_m": 160.379714
+        },
+        {
+          "feature": "hr_sin",
+          "mae_increase_m": 41.569763
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "horizon_h": 3,
+      "n": 1389,
+      "positive_n": 25,
+      "persistence_mae": 651.190785,
+      "model_mae": 535.829658,
+      "rmse": 733.220181,
+      "r2": 0.707417,
+      "brier": 0.012997,
+      "persistence_brier": 0.020158,
+      "f1": 0.0,
+      "pr_auc": 0.585486,
+      "coverage": 0.886249,
+      "mean_interval_width": 2487.744995
+    },
+    {
+      "station": "42492099999",
+      "horizon_h": 6,
+      "n": 1385,
+      "positive_n": 25,
+      "persistence_mae": 1130.4,
+      "model_mae": 488.656269,
+      "rmse": 661.631844,
+      "r2": 0.762362,
+      "brier": 0.016361,
+      "persistence_brier": 0.028881,
+      "f1": 0.0,
+      "pr_auc": 0.370079,
+      "coverage": 0.93574,
+      "mean_interval_width": 2508.240096
+    },
+    {
+      "station": "42181099999",
+      "horizon_h": 1,
+      "n": 1399,
+      "positive_n": 91,
+      "persistence_mae": 482.168692,
+      "model_mae": 273.694036,
+      "rmse": 429.890536,
+      "r2": 0.916568,
+      "brier": 0.025856,
+      "persistence_brier": 0.026447,
+      "f1": 0.742138,
+      "pr_auc": 0.841296,
+      "coverage": 0.918513,
+      "mean_interval_width": 1374.256376,
+      "validation_importance": [
+        {
+          "feature": "vis_m",
+          "mae_increase_m": 715.718529
+        },
+        {
+          "feature": "vis_mean3",
+          "mae_increase_m": 171.895131
+        },
+        {
+          "feature": "vis_lag2",
+          "mae_increase_m": 107.034325
+        },
+        {
+          "feature": "vis_change1",
+          "mae_increase_m": 69.481097
+        },
+        {
+          "feature": "hr_cos",
+          "mae_increase_m": 61.975119
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "horizon_h": 3,
+      "n": 1393,
+      "positive_n": 91,
+      "persistence_mae": 517.412778,
+      "model_mae": 442.093286,
+      "rmse": 666.816076,
+      "r2": 0.799394,
+      "brier": 0.042112,
+      "persistence_brier": 0.066762,
+      "f1": 0.469697,
+      "pr_auc": 0.699481,
+      "coverage": 0.912419,
+      "mean_interval_width": 2126.214872
+    },
+    {
+      "station": "42181099999",
+      "horizon_h": 6,
+      "n": 1389,
+      "positive_n": 91,
+      "persistence_mae": 867.213823,
+      "model_mae": 622.890627,
+      "rmse": 831.467728,
+      "r2": 0.6886,
+      "brier": 0.052726,
+      "persistence_brier": 0.107271,
+      "f1": 0.242991,
+      "pr_auc": 0.549233,
+      "coverage": 0.883369,
+      "mean_interval_width": 2464.988891
+    }
+  ],
+  "replays": [
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-01T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 11.4,
+        "dew_c": 10.2,
+        "temp_dew": 1.2,
+        "wind_ms": 2.1,
+        "slp_hpa": 1017.8
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-01T01:00:00Z",
+          "actual_m": 1400,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.00341,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-01T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 878.8,
+          "persistence_m": 1000,
+          "probability": 0.003894,
+          "lower_m": 0.0,
+          "upper_m": 2147.9
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-01T06:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1310.1,
+          "persistence_m": 1000,
+          "probability": 0.005284,
+          "lower_m": 0.8,
+          "upper_m": 2619.4
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-02T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 11.4,
+        "dew_c": 9.4,
+        "temp_dew": 2.0,
+        "wind_ms": 1.0,
+        "slp_hpa": 1017.0
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-02T01:00:00Z",
+          "actual_m": 1500,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.003388,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-02T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 799.8,
+          "persistence_m": 1000,
+          "probability": 0.003905,
+          "lower_m": 0.0,
+          "upper_m": 2068.9
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-02T06:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1043.1,
+          "persistence_m": 1000,
+          "probability": 0.005284,
+          "lower_m": 0.0,
+          "upper_m": 2352.4
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-03T19:00:00Z",
+      "last_m": 800,
+      "signals": {
+        "temp_c": 13.0,
+        "dew_c": 11.0,
+        "temp_dew": 2.0,
+        "wind_ms": 1.5,
+        "slp_hpa": null
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-03T20:00:00Z",
+          "actual_m": 700,
+          "predicted_m": 2000.0,
+          "persistence_m": 800,
+          "probability": 0.003412,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-03T22:00:00Z",
+          "actual_m": 700,
+          "predicted_m": 2000.0,
+          "persistence_m": 800,
+          "probability": 0.004244,
+          "lower_m": 730.9,
+          "upper_m": 3269.1
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-04T01:00:00Z",
+          "actual_m": 100,
+          "predicted_m": 594.2,
+          "persistence_m": 800,
+          "probability": 0.005351,
+          "lower_m": 0.0,
+          "upper_m": 1903.5
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-04T00:00:00Z",
+      "last_m": 200,
+      "signals": {
+        "temp_c": 11.5,
+        "dew_c": 11.5,
+        "temp_dew": 0.0,
+        "wind_ms": 0.0,
+        "slp_hpa": 1015.9
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-04T01:00:00Z",
+          "actual_m": 100,
+          "predicted_m": 2000.0,
+          "persistence_m": 200,
+          "probability": 0.003758,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-04T03:00:00Z",
+          "actual_m": 50,
+          "predicted_m": 493.7,
+          "persistence_m": 200,
+          "probability": 0.005874,
+          "lower_m": 0.0,
+          "upper_m": 1762.8
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-04T06:00:00Z",
+          "actual_m": 200,
+          "predicted_m": 999.3,
+          "persistence_m": 200,
+          "probability": 0.005289,
+          "lower_m": 0.0,
+          "upper_m": 2308.6
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-05T00:00:00Z",
+      "last_m": 150,
+      "signals": {
+        "temp_c": 11.0,
+        "dew_c": 11.0,
+        "temp_dew": 0.0,
+        "wind_ms": 1.5,
+        "slp_hpa": null
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-05T01:00:00Z",
+          "actual_m": 150,
+          "predicted_m": 2000.0,
+          "persistence_m": 150,
+          "probability": 0.690965,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-05T03:00:00Z",
+          "actual_m": 49,
+          "predicted_m": 357.4,
+          "persistence_m": 150,
+          "probability": 0.442295,
+          "lower_m": 0.0,
+          "upper_m": 1626.6
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-05T06:00:00Z",
+          "actual_m": 200,
+          "predicted_m": 965.6,
+          "persistence_m": 150,
+          "probability": 0.005284,
+          "lower_m": 0.0,
+          "upper_m": 2274.9
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-06T00:00:00Z",
+      "last_m": 200,
+      "signals": {
+        "temp_c": 12.4,
+        "dew_c": 12.4,
+        "temp_dew": 0.0,
+        "wind_ms": 1.0,
+        "slp_hpa": 1014.9
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-06T01:00:00Z",
+          "actual_m": 200,
+          "predicted_m": 2000.0,
+          "persistence_m": 200,
+          "probability": 0.007216,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-06T03:00:00Z",
+          "actual_m": 49,
+          "predicted_m": 503.8,
+          "persistence_m": 200,
+          "probability": 0.004926,
+          "lower_m": 0.0,
+          "upper_m": 1772.9
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-06T06:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 1009.9,
+          "persistence_m": 200,
+          "probability": 0.005287,
+          "lower_m": 0.0,
+          "upper_m": 2319.2
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-07T00:00:00Z",
+      "last_m": 50,
+      "signals": {
+        "temp_c": 14.0,
+        "dew_c": 14.0,
+        "temp_dew": 0.0,
+        "wind_ms": 1.5,
+        "slp_hpa": 1015.0
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-07T01:00:00Z",
+          "actual_m": 100,
+          "predicted_m": 2000.0,
+          "persistence_m": 50,
+          "probability": 0.003402,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-07T03:00:00Z",
+          "actual_m": 50,
+          "predicted_m": 189.9,
+          "persistence_m": 50,
+          "probability": 0.348823,
+          "lower_m": 0.0,
+          "upper_m": 1459.0
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-07T06:00:00Z",
+          "actual_m": 800,
+          "predicted_m": 905.3,
+          "persistence_m": 50,
+          "probability": 0.007159,
+          "lower_m": 0.0,
+          "upper_m": 2214.6
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-08T00:00:00Z",
+      "last_m": 500,
+      "signals": {
+        "temp_c": 14.0,
+        "dew_c": 12.9,
+        "temp_dew": 1.1,
+        "wind_ms": 1.5,
+        "slp_hpa": 1014.8
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-08T01:00:00Z",
+          "actual_m": 1200,
+          "predicted_m": 2000.0,
+          "persistence_m": 500,
+          "probability": 0.003567,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-08T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 596.9,
+          "persistence_m": 500,
+          "probability": 0.003913,
+          "lower_m": 0.0,
+          "upper_m": 1866.0
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-08T06:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1049.0,
+          "persistence_m": 500,
+          "probability": 0.005288,
+          "lower_m": 0.0,
+          "upper_m": 2358.3
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-09T00:00:00Z",
+      "last_m": 500,
+      "signals": {
+        "temp_c": 10.6,
+        "dew_c": 8.6,
+        "temp_dew": 2.0,
+        "wind_ms": 0.0,
+        "slp_hpa": 1018.6
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-09T01:00:00Z",
+          "actual_m": 1200,
+          "predicted_m": 2000.0,
+          "persistence_m": 500,
+          "probability": 0.00368,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-09T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 636.3,
+          "persistence_m": 500,
+          "probability": 0.005164,
+          "lower_m": 0.0,
+          "upper_m": 1905.4
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-09T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 991.5,
+          "persistence_m": 500,
+          "probability": 0.005283,
+          "lower_m": 0.0,
+          "upper_m": 2300.8
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-10T00:00:00Z",
+      "last_m": 800,
+      "signals": {
+        "temp_c": 10.0,
+        "dew_c": 9.0,
+        "temp_dew": 1.0,
+        "wind_ms": 0.0,
+        "slp_hpa": null
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-10T01:00:00Z",
+          "actual_m": 700,
+          "predicted_m": 2000.0,
+          "persistence_m": 800,
+          "probability": 0.003413,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-10T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 586.7,
+          "persistence_m": 800,
+          "probability": 0.004027,
+          "lower_m": 0.0,
+          "upper_m": 1855.8
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-10T06:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1065.3,
+          "persistence_m": 800,
+          "probability": 0.005285,
+          "lower_m": 0.0,
+          "upper_m": 2374.6
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-11T00:00:00Z",
+      "last_m": 200,
+      "signals": {
+        "temp_c": 10.6,
+        "dew_c": 9.4,
+        "temp_dew": 1.2,
+        "wind_ms": 0.0,
+        "slp_hpa": 1019.8
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-11T01:00:00Z",
+          "actual_m": 600,
+          "predicted_m": 2000.0,
+          "persistence_m": 200,
+          "probability": 0.004847,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-11T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 445.4,
+          "persistence_m": 200,
+          "probability": 0.093516,
+          "lower_m": 0.0,
+          "upper_m": 1714.5
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-11T06:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 909.6,
+          "persistence_m": 200,
+          "probability": 0.005286,
+          "lower_m": 0.0,
+          "upper_m": 2218.9
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-12T00:00:00Z",
+      "last_m": 200,
+      "signals": {
+        "temp_c": 14.0,
+        "dew_c": 12.9,
+        "temp_dew": 1.1,
+        "wind_ms": 0.0,
+        "slp_hpa": 1018.0
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-12T01:00:00Z",
+          "actual_m": 600,
+          "predicted_m": 2000.0,
+          "persistence_m": 200,
+          "probability": 0.004215,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-12T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 493.7,
+          "persistence_m": 200,
+          "probability": 0.005874,
+          "lower_m": 0.0,
+          "upper_m": 1762.8
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-12T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 897.5,
+          "persistence_m": 200,
+          "probability": 0.005287,
+          "lower_m": 0.0,
+          "upper_m": 2206.8
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-13T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 15.8,
+        "dew_c": 14.4,
+        "temp_dew": 1.4,
+        "wind_ms": 1.0,
+        "slp_hpa": 1016.6
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-13T01:00:00Z",
+          "actual_m": 1200,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.003379,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-13T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 938.4,
+          "persistence_m": 1000,
+          "probability": 0.003915,
+          "lower_m": 0.0,
+          "upper_m": 2207.5
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-13T06:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1293.2,
+          "persistence_m": 1000,
+          "probability": 0.005285,
+          "lower_m": 0.0,
+          "upper_m": 2602.5
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-14T00:00:00Z",
+      "last_m": 500,
+      "signals": {
+        "temp_c": 14.0,
+        "dew_c": 12.9,
+        "temp_dew": 1.1,
+        "wind_ms": 1.0,
+        "slp_hpa": 1018.0
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-14T01:00:00Z",
+          "actual_m": 800,
+          "predicted_m": 2000.0,
+          "persistence_m": 500,
+          "probability": 0.003403,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-14T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 549.5,
+          "persistence_m": 500,
+          "probability": 0.00392,
+          "lower_m": 0.0,
+          "upper_m": 1818.7
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-14T06:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 1024.0,
+          "persistence_m": 500,
+          "probability": 0.005284,
+          "lower_m": 0.0,
+          "upper_m": 2333.3
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-15T00:00:00Z",
+      "last_m": 200,
+      "signals": {
+        "temp_c": 13.4,
+        "dew_c": 12.7,
+        "temp_dew": 0.7,
+        "wind_ms": 0.0,
+        "slp_hpa": 1021.1
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-15T01:00:00Z",
+          "actual_m": 800,
+          "predicted_m": 2000.0,
+          "persistence_m": 200,
+          "probability": 0.006487,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-15T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 493.7,
+          "persistence_m": 200,
+          "probability": 0.005874,
+          "lower_m": 0.0,
+          "upper_m": 1762.8
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-15T06:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 944.3,
+          "persistence_m": 200,
+          "probability": 0.005287,
+          "lower_m": 0.0,
+          "upper_m": 2253.6
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-16T00:00:00Z",
+      "last_m": 500,
+      "signals": {
+        "temp_c": 12.6,
+        "dew_c": 10.7,
+        "temp_dew": 1.9,
+        "wind_ms": 0.5,
+        "slp_hpa": 1020.0
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-16T01:00:00Z",
+          "actual_m": 1500,
+          "predicted_m": 2000.0,
+          "persistence_m": 500,
+          "probability": 0.003335,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-16T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 624.8,
+          "persistence_m": 500,
+          "probability": 0.004266,
+          "lower_m": 0.0,
+          "upper_m": 1894.0
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-16T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1005.1,
+          "persistence_m": 500,
+          "probability": 0.005299,
+          "lower_m": 0.0,
+          "upper_m": 2314.4
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-17T00:00:00Z",
+      "last_m": 500,
+      "signals": {
+        "temp_c": 13.4,
+        "dew_c": 12.3,
+        "temp_dew": 1.1,
+        "wind_ms": 2.1,
+        "slp_hpa": 1018.5
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-17T01:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 2000.0,
+          "persistence_m": 500,
+          "probability": 0.003356,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-17T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 545.9,
+          "persistence_m": 500,
+          "probability": 0.003918,
+          "lower_m": 0.0,
+          "upper_m": 1815.0
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-17T06:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 1128.0,
+          "persistence_m": 500,
+          "probability": 0.005291,
+          "lower_m": 0.0,
+          "upper_m": 2437.3
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-18T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 13.2,
+        "dew_c": 12.1,
+        "temp_dew": 1.1,
+        "wind_ms": 1.0,
+        "slp_hpa": 1017.1
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-18T01:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.003432,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-18T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 833.5,
+          "persistence_m": 1000,
+          "probability": 0.003918,
+          "lower_m": 0.0,
+          "upper_m": 2102.6
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-18T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1139.9,
+          "persistence_m": 1000,
+          "probability": 0.005285,
+          "lower_m": 0.0,
+          "upper_m": 2449.2
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-19T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 12.4,
+        "dew_c": 10.4,
+        "temp_dew": 2.0,
+        "wind_ms": 1.0,
+        "slp_hpa": 1016.3
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-19T01:00:00Z",
+          "actual_m": 1200,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.003388,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-19T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 833.5,
+          "persistence_m": 1000,
+          "probability": 0.003958,
+          "lower_m": 0.0,
+          "upper_m": 2102.6
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-19T06:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1360.9,
+          "persistence_m": 1000,
+          "probability": 0.005284,
+          "lower_m": 51.6,
+          "upper_m": 2670.2
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-20T18:00:00Z",
+      "last_m": 500,
+      "signals": {
+        "temp_c": 14.4,
+        "dew_c": 12.9,
+        "temp_dew": 1.5,
+        "wind_ms": 0.0,
+        "slp_hpa": 1013.1
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-20T19:00:00Z",
+          "actual_m": 800,
+          "predicted_m": 2000.0,
+          "persistence_m": 500,
+          "probability": 0.003422,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-20T21:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 2000.0,
+          "persistence_m": 500,
+          "probability": 0.004787,
+          "lower_m": 730.9,
+          "upper_m": 3269.1
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-21T00:00:00Z",
+          "actual_m": 150,
+          "predicted_m": 476.1,
+          "persistence_m": 500,
+          "probability": 0.012296,
+          "lower_m": 0.0,
+          "upper_m": 1785.4
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-21T00:00:00Z",
+      "last_m": 150,
+      "signals": {
+        "temp_c": 13.0,
+        "dew_c": 12.0,
+        "temp_dew": 1.0,
+        "wind_ms": 1.0,
+        "slp_hpa": null
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-21T01:00:00Z",
+          "actual_m": 100,
+          "predicted_m": 2000.0,
+          "persistence_m": 150,
+          "probability": 0.694998,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-21T03:00:00Z",
+          "actual_m": 50,
+          "predicted_m": 445.0,
+          "persistence_m": 150,
+          "probability": 0.468215,
+          "lower_m": 0.0,
+          "upper_m": 1714.1
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-21T06:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 875.9,
+          "persistence_m": 150,
+          "probability": 0.005288,
+          "lower_m": 0.0,
+          "upper_m": 2185.2
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-22T00:00:00Z",
+      "last_m": 500,
+      "signals": {
+        "temp_c": 14.2,
+        "dew_c": 13.8,
+        "temp_dew": 0.4,
+        "wind_ms": 1.5,
+        "slp_hpa": 1012.7
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-22T01:00:00Z",
+          "actual_m": 800,
+          "predicted_m": 2000.0,
+          "persistence_m": 500,
+          "probability": 0.003397,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-22T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 528.4,
+          "persistence_m": 500,
+          "probability": 0.003959,
+          "lower_m": 0.0,
+          "upper_m": 1797.5
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-22T06:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 933.0,
+          "persistence_m": 500,
+          "probability": 0.005291,
+          "lower_m": 0.0,
+          "upper_m": 2242.3
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-23T00:00:00Z",
+      "last_m": 500,
+      "signals": {
+        "temp_c": 15.0,
+        "dew_c": 13.9,
+        "temp_dew": 1.1,
+        "wind_ms": 1.5,
+        "slp_hpa": 1013.5
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-23T01:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 2000.0,
+          "persistence_m": 500,
+          "probability": 0.003395,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-23T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 556.5,
+          "persistence_m": 500,
+          "probability": 0.003938,
+          "lower_m": 0.0,
+          "upper_m": 1825.6
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-23T06:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1130.3,
+          "persistence_m": 500,
+          "probability": 0.005287,
+          "lower_m": 0.0,
+          "upper_m": 2439.6
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-24T00:00:00Z",
+      "last_m": 500,
+      "signals": {
+        "temp_c": 14.6,
+        "dew_c": 13.5,
+        "temp_dew": 1.1,
+        "wind_ms": 0.5,
+        "slp_hpa": 1013.2
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-24T01:00:00Z",
+          "actual_m": 800,
+          "predicted_m": 2000.0,
+          "persistence_m": 500,
+          "probability": 0.003377,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-24T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 536.4,
+          "persistence_m": 500,
+          "probability": 0.003952,
+          "lower_m": 0.0,
+          "upper_m": 1805.6
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-24T06:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1019.7,
+          "persistence_m": 500,
+          "probability": 0.005292,
+          "lower_m": 0.0,
+          "upper_m": 2329.0
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-25T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 14.0,
+        "dew_c": 10.2,
+        "temp_dew": 3.8,
+        "wind_ms": 0.0,
+        "slp_hpa": 1013.5
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-25T01:00:00Z",
+          "actual_m": 1500,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.003357,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-25T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1043.8,
+          "persistence_m": 1000,
+          "probability": 0.003914,
+          "lower_m": 0.0,
+          "upper_m": 2313.0
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-25T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 1385.5,
+          "persistence_m": 1000,
+          "probability": 0.00529,
+          "lower_m": 76.2,
+          "upper_m": 2694.8
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-26T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 12.4,
+        "dew_c": 9.7,
+        "temp_dew": 2.7,
+        "wind_ms": 1.0,
+        "slp_hpa": 1014.7
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-26T01:00:00Z",
+          "actual_m": 1400,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.004302,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-26T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 831.0,
+          "persistence_m": 1000,
+          "probability": 0.003899,
+          "lower_m": 0.0,
+          "upper_m": 2100.2
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-26T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1306.5,
+          "persistence_m": 1000,
+          "probability": 0.005285,
+          "lower_m": 0.0,
+          "upper_m": 2615.8
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-27T00:00:00Z",
+      "last_m": 500,
+      "signals": {
+        "temp_c": 13.6,
+        "dew_c": 12.1,
+        "temp_dew": 1.5,
+        "wind_ms": 0.0,
+        "slp_hpa": 1012.4
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-27T01:00:00Z",
+          "actual_m": 1300,
+          "predicted_m": 2000.0,
+          "persistence_m": 500,
+          "probability": 0.003378,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-27T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 634.0,
+          "persistence_m": 500,
+          "probability": 0.004327,
+          "lower_m": 0.0,
+          "upper_m": 1903.1
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-27T06:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1132.8,
+          "persistence_m": 500,
+          "probability": 0.005288,
+          "lower_m": 0.0,
+          "upper_m": 2442.1
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-28T00:00:00Z",
+      "last_m": 500,
+      "signals": {
+        "temp_c": 13.0,
+        "dew_c": 9.9,
+        "temp_dew": 3.1,
+        "wind_ms": 0.0,
+        "slp_hpa": 1011.6
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-28T01:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 2000.0,
+          "persistence_m": 500,
+          "probability": 0.003355,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-28T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 928.6,
+          "persistence_m": 500,
+          "probability": 0.004167,
+          "lower_m": 0.0,
+          "upper_m": 2197.7
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-28T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1219.2,
+          "persistence_m": 500,
+          "probability": 0.005301,
+          "lower_m": 0.0,
+          "upper_m": 2528.5
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-29T00:00:00Z",
+      "last_m": 500,
+      "signals": {
+        "temp_c": 12.5,
+        "dew_c": 11.2,
+        "temp_dew": 1.3,
+        "wind_ms": 0.0,
+        "slp_hpa": 1015.8
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-29T01:00:00Z",
+          "actual_m": 600,
+          "predicted_m": 2000.0,
+          "persistence_m": 500,
+          "probability": 0.003416,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-29T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 544.8,
+          "persistence_m": 500,
+          "probability": 0.004261,
+          "lower_m": 0.0,
+          "upper_m": 1813.9
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-29T06:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 967.0,
+          "persistence_m": 500,
+          "probability": 0.005285,
+          "lower_m": 0.0,
+          "upper_m": 2276.3
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-30T00:00:00Z",
+      "last_m": 500,
+      "signals": {
+        "temp_c": 12.8,
+        "dew_c": 11.7,
+        "temp_dew": 1.1,
+        "wind_ms": 0.0,
+        "slp_hpa": 1011.4
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-30T01:00:00Z",
+          "actual_m": 700,
+          "predicted_m": 2000.0,
+          "persistence_m": 500,
+          "probability": 0.00341,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-30T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 544.1,
+          "persistence_m": 500,
+          "probability": 0.004775,
+          "lower_m": 0.0,
+          "upper_m": 1813.2
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-30T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 900.0,
+          "persistence_m": 500,
+          "probability": 0.005285,
+          "lower_m": 0.0,
+          "upper_m": 2209.3
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-01-31T00:00:00Z",
+      "last_m": 500,
+      "signals": {
+        "temp_c": 13.6,
+        "dew_c": 12.1,
+        "temp_dew": 1.5,
+        "wind_ms": 0.0,
+        "slp_hpa": 1010.2
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-31T01:00:00Z",
+          "actual_m": 900,
+          "predicted_m": 2000.0,
+          "persistence_m": 500,
+          "probability": 0.003401,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-31T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 580.4,
+          "persistence_m": 500,
+          "probability": 0.004327,
+          "lower_m": 0.0,
+          "upper_m": 1849.6
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-31T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1043.9,
+          "persistence_m": 500,
+          "probability": 0.005287,
+          "lower_m": 0.0,
+          "upper_m": 2353.2
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-01T00:00:00Z",
+      "last_m": 500,
+      "signals": {
+        "temp_c": 15.0,
+        "dew_c": 13.2,
+        "temp_dew": 1.8,
+        "wind_ms": 0.0,
+        "slp_hpa": 1012.0
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-01T01:00:00Z",
+          "actual_m": 800,
+          "predicted_m": 2000.0,
+          "persistence_m": 500,
+          "probability": 0.003412,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-01T03:00:00Z",
+          "actual_m": 900,
+          "predicted_m": 788.1,
+          "persistence_m": 500,
+          "probability": 0.005193,
+          "lower_m": 0.0,
+          "upper_m": 2057.3
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-01T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1510.6,
+          "persistence_m": 500,
+          "probability": 0.00529,
+          "lower_m": 201.3,
+          "upper_m": 2819.9
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-02T00:00:00Z",
+      "last_m": 500,
+      "signals": {
+        "temp_c": 16.4,
+        "dew_c": 13.5,
+        "temp_dew": 2.9,
+        "wind_ms": 0.0,
+        "slp_hpa": 1011.8
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-02T01:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 2000.0,
+          "persistence_m": 500,
+          "probability": 0.003378,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-02T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 960.6,
+          "persistence_m": 500,
+          "probability": 0.004151,
+          "lower_m": 0.0,
+          "upper_m": 2229.7
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-02T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1619.5,
+          "persistence_m": 500,
+          "probability": 0.005287,
+          "lower_m": 310.2,
+          "upper_m": 2928.8
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-03T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 16.5,
+        "dew_c": 13.1,
+        "temp_dew": 3.4,
+        "wind_ms": 1.0,
+        "slp_hpa": 1011.8
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-03T01:00:00Z",
+          "actual_m": 1600,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.003379,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-03T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1848.6,
+          "persistence_m": 1000,
+          "probability": 0.003883,
+          "lower_m": 579.5,
+          "upper_m": 3117.8
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-03T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 2225.2,
+          "persistence_m": 1000,
+          "probability": 0.005284,
+          "lower_m": 915.9,
+          "upper_m": 3534.5
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-04T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 16.0,
+        "dew_c": 12.4,
+        "temp_dew": 3.6,
+        "wind_ms": 0.0,
+        "slp_hpa": 1013.6
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-04T01:00:00Z",
+          "actual_m": 1200,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.00338,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-04T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1273.7,
+          "persistence_m": 1000,
+          "probability": 0.003906,
+          "lower_m": 4.6,
+          "upper_m": 2542.8
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-04T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 2154.9,
+          "persistence_m": 1000,
+          "probability": 0.005285,
+          "lower_m": 845.6,
+          "upper_m": 3464.2
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-05T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 17.4,
+        "dew_c": 14.5,
+        "temp_dew": 2.9,
+        "wind_ms": 0.0,
+        "slp_hpa": 1010.6
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-05T01:00:00Z",
+          "actual_m": 1600,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.003379,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-05T03:00:00Z",
+          "actual_m": 1600,
+          "predicted_m": 1199.4,
+          "persistence_m": 1000,
+          "probability": 0.003887,
+          "lower_m": 0.0,
+          "upper_m": 2468.5
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-05T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 2271.2,
+          "persistence_m": 1000,
+          "probability": 0.005284,
+          "lower_m": 961.9,
+          "upper_m": 3580.5
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-06T00:00:00Z",
+      "last_m": 1600,
+      "signals": {
+        "temp_c": 17.0,
+        "dew_c": 14.0,
+        "temp_dew": 3.0,
+        "wind_ms": 4.6,
+        "slp_hpa": null
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-06T01:00:00Z",
+          "actual_m": 1600,
+          "predicted_m": 1682.2,
+          "persistence_m": 1600,
+          "probability": 0.003379,
+          "lower_m": 682.2,
+          "upper_m": 2682.2
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-06T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1901.8,
+          "persistence_m": 1600,
+          "probability": 0.003884,
+          "lower_m": 632.7,
+          "upper_m": 3170.9
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-06T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 2907.1,
+          "persistence_m": 1600,
+          "probability": 0.005284,
+          "lower_m": 1597.8,
+          "upper_m": 4216.4
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-07T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 14.2,
+        "dew_c": 7.8,
+        "temp_dew": 6.4,
+        "wind_ms": 2.6,
+        "slp_hpa": 1013.1
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-07T01:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.003373,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-07T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1972.7,
+          "persistence_m": 1000,
+          "probability": 0.003999,
+          "lower_m": 703.6,
+          "upper_m": 3241.9
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-07T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 2315.5,
+          "persistence_m": 1000,
+          "probability": 0.005284,
+          "lower_m": 1006.2,
+          "upper_m": 3624.8
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-08T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 14.0,
+        "dew_c": 9.1,
+        "temp_dew": 4.9,
+        "wind_ms": 1.5,
+        "slp_hpa": 1014.1
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-08T01:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1711.8,
+          "persistence_m": 1000,
+          "probability": 0.003373,
+          "lower_m": 711.8,
+          "upper_m": 2711.8
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-08T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1942.9,
+          "persistence_m": 1000,
+          "probability": 0.004005,
+          "lower_m": 673.7,
+          "upper_m": 3212.0
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-08T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 2252.0,
+          "persistence_m": 1000,
+          "probability": 0.005284,
+          "lower_m": 942.7,
+          "upper_m": 3561.3
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-09T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 13.4,
+        "dew_c": 10.8,
+        "temp_dew": 2.6,
+        "wind_ms": 0.5,
+        "slp_hpa": 1013.6
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-09T01:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.003391,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-09T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 927.6,
+          "persistence_m": 1000,
+          "probability": 0.003906,
+          "lower_m": 0.0,
+          "upper_m": 2196.7
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-09T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 1739.7,
+          "persistence_m": 1000,
+          "probability": 0.005284,
+          "lower_m": 430.4,
+          "upper_m": 3049.0
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-10T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 14.5,
+        "dew_c": 12.9,
+        "temp_dew": 1.6,
+        "wind_ms": 0.0,
+        "slp_hpa": 1013.0
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-10T01:00:00Z",
+          "actual_m": 1400,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.003382,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-10T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 1212.5,
+          "persistence_m": 1000,
+          "probability": 0.003904,
+          "lower_m": 0.0,
+          "upper_m": 2481.6
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-10T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1777.7,
+          "persistence_m": 1000,
+          "probability": 0.005285,
+          "lower_m": 468.4,
+          "upper_m": 3087.0
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-11T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 14.8,
+        "dew_c": 11.9,
+        "temp_dew": 2.9,
+        "wind_ms": 0.5,
+        "slp_hpa": 1011.8
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-11T01:00:00Z",
+          "actual_m": 1600,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.003382,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-11T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 1632.7,
+          "persistence_m": 1000,
+          "probability": 0.003889,
+          "lower_m": 363.6,
+          "upper_m": 2901.9
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-11T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 2136.3,
+          "persistence_m": 1000,
+          "probability": 0.005284,
+          "lower_m": 827.0,
+          "upper_m": 3445.5
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-12T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 16.6,
+        "dew_c": 13.0,
+        "temp_dew": 3.6,
+        "wind_ms": 1.0,
+        "slp_hpa": 1011.3
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-12T01:00:00Z",
+          "actual_m": 1600,
+          "predicted_m": 1699.6,
+          "persistence_m": 1000,
+          "probability": 0.003379,
+          "lower_m": 699.6,
+          "upper_m": 2699.6
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-12T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1895.3,
+          "persistence_m": 1000,
+          "probability": 0.003986,
+          "lower_m": 626.1,
+          "upper_m": 3164.4
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-12T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 2382.1,
+          "persistence_m": 1000,
+          "probability": 0.005284,
+          "lower_m": 1072.8,
+          "upper_m": 3691.4
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-13T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 17.4,
+        "dew_c": 13.1,
+        "temp_dew": 4.3,
+        "wind_ms": 1.5,
+        "slp_hpa": 1011.2
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-13T01:00:00Z",
+          "actual_m": 1600,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.003379,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-13T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1588.3,
+          "persistence_m": 1000,
+          "probability": 0.003887,
+          "lower_m": 319.1,
+          "upper_m": 2857.4
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-13T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 2077.1,
+          "persistence_m": 1000,
+          "probability": 0.005284,
+          "lower_m": 767.9,
+          "upper_m": 3386.4
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-14T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 14.0,
+        "dew_c": 10.2,
+        "temp_dew": 3.8,
+        "wind_ms": 2.1,
+        "slp_hpa": 1011.5
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-14T01:00:00Z",
+          "actual_m": 2800,
+          "predicted_m": 2160.3,
+          "persistence_m": 2000,
+          "probability": 0.003382,
+          "lower_m": 1160.3,
+          "upper_m": 3160.3
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-14T03:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 2037.5,
+          "persistence_m": 2000,
+          "probability": 0.00389,
+          "lower_m": 768.3,
+          "upper_m": 3306.6
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-14T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 2799.2,
+          "persistence_m": 2000,
+          "probability": 0.005284,
+          "lower_m": 1489.9,
+          "upper_m": 4108.5
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-15T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 14.6,
+        "dew_c": 9.6,
+        "temp_dew": 5.0,
+        "wind_ms": 0.0,
+        "slp_hpa": 1011.4
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-15T01:00:00Z",
+          "actual_m": 2800,
+          "predicted_m": 2448.7,
+          "persistence_m": 2000,
+          "probability": 0.003382,
+          "lower_m": 1448.7,
+          "upper_m": 3448.7
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-15T03:00:00Z",
+          "actual_m": 3000,
+          "predicted_m": 1945.3,
+          "persistence_m": 2000,
+          "probability": 0.003888,
+          "lower_m": 676.1,
+          "upper_m": 3214.4
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-15T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 3139.4,
+          "persistence_m": 2000,
+          "probability": 0.005284,
+          "lower_m": 1830.1,
+          "upper_m": 4448.7
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-16T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 15.2,
+        "dew_c": 12.3,
+        "temp_dew": 2.9,
+        "wind_ms": 0.0,
+        "slp_hpa": 1011.1
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-16T01:00:00Z",
+          "actual_m": 1100,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.00338,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-16T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1496.7,
+          "persistence_m": 1000,
+          "probability": 0.003906,
+          "lower_m": 227.5,
+          "upper_m": 2765.8
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-16T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 2275.5,
+          "persistence_m": 1000,
+          "probability": 0.005288,
+          "lower_m": 966.2,
+          "upper_m": 3584.8
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-17T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 16.8,
+        "dew_c": 15.4,
+        "temp_dew": 1.4,
+        "wind_ms": 0.0,
+        "slp_hpa": 1014.3
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-17T01:00:00Z",
+          "actual_m": 1600,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.003379,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-17T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1345.9,
+          "persistence_m": 1000,
+          "probability": 0.003914,
+          "lower_m": 76.8,
+          "upper_m": 2615.0
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-17T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1866.2,
+          "persistence_m": 1000,
+          "probability": 0.005285,
+          "lower_m": 556.9,
+          "upper_m": 3175.5
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-18T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 16.8,
+        "dew_c": 14.7,
+        "temp_dew": 2.1,
+        "wind_ms": 0.0,
+        "slp_hpa": 1013.9
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-18T01:00:00Z",
+          "actual_m": 1400,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.003379,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-18T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1097.7,
+          "persistence_m": 1000,
+          "probability": 0.003906,
+          "lower_m": 0.0,
+          "upper_m": 2366.8
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-18T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1821.5,
+          "persistence_m": 1000,
+          "probability": 0.005284,
+          "lower_m": 512.2,
+          "upper_m": 3130.8
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-19T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 17.6,
+        "dew_c": 14.8,
+        "temp_dew": 2.8,
+        "wind_ms": 1.0,
+        "slp_hpa": 1012.7
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-19T01:00:00Z",
+          "actual_m": 1600,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.003379,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-19T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1136.9,
+          "persistence_m": 1000,
+          "probability": 0.003887,
+          "lower_m": 0.0,
+          "upper_m": 2406.0
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-19T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 2209.0,
+          "persistence_m": 1000,
+          "probability": 0.005284,
+          "lower_m": 899.7,
+          "upper_m": 3518.3
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-20T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 18.0,
+        "dew_c": 14.6,
+        "temp_dew": 3.4,
+        "wind_ms": 0.0,
+        "slp_hpa": 1013.7
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-20T01:00:00Z",
+          "actual_m": 1500,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.003379,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-20T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1830.4,
+          "persistence_m": 1000,
+          "probability": 0.003887,
+          "lower_m": 561.2,
+          "upper_m": 3099.5
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-20T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 2352.8,
+          "persistence_m": 1000,
+          "probability": 0.005284,
+          "lower_m": 1043.5,
+          "upper_m": 3662.1
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-21T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 19.0,
+        "dew_c": 17.4,
+        "temp_dew": 1.6,
+        "wind_ms": 0.0,
+        "slp_hpa": 1014.5
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-21T01:00:00Z",
+          "actual_m": 1200,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.003379,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-21T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 917.3,
+          "persistence_m": 1000,
+          "probability": 0.003887,
+          "lower_m": 0.0,
+          "upper_m": 2186.4
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-21T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1753.2,
+          "persistence_m": 1000,
+          "probability": 0.005285,
+          "lower_m": 443.9,
+          "upper_m": 3062.5
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-22T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 19.0,
+        "dew_c": 16.0,
+        "temp_dew": 3.0,
+        "wind_ms": 0.0,
+        "slp_hpa": 1013.1
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-22T01:00:00Z",
+          "actual_m": 1500,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.003379,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-22T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1622.1,
+          "persistence_m": 1000,
+          "probability": 0.003887,
+          "lower_m": 353.0,
+          "upper_m": 2891.3
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-22T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 2301.1,
+          "persistence_m": 1000,
+          "probability": 0.005284,
+          "lower_m": 991.8,
+          "upper_m": 3610.4
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-23T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 19.6,
+        "dew_c": 14.8,
+        "temp_dew": 4.8,
+        "wind_ms": 0.0,
+        "slp_hpa": 1015.3
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-23T01:00:00Z",
+          "actual_m": 2500,
+          "predicted_m": 2261.7,
+          "persistence_m": 2000,
+          "probability": 0.003379,
+          "lower_m": 1261.7,
+          "upper_m": 3261.7
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-23T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1969.2,
+          "persistence_m": 2000,
+          "probability": 0.003887,
+          "lower_m": 700.1,
+          "upper_m": 3238.4
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-23T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 3151.3,
+          "persistence_m": 2000,
+          "probability": 0.005284,
+          "lower_m": 1842.0,
+          "upper_m": 4460.6
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-24T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 18.0,
+        "dew_c": 13.4,
+        "temp_dew": 4.6,
+        "wind_ms": 1.0,
+        "slp_hpa": 1017.3
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-24T01:00:00Z",
+          "actual_m": 1600,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.003379,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-24T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1831.1,
+          "persistence_m": 1000,
+          "probability": 0.003887,
+          "lower_m": 562.0,
+          "upper_m": 3100.2
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-24T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 2401.0,
+          "persistence_m": 1000,
+          "probability": 0.005284,
+          "lower_m": 1091.7,
+          "upper_m": 3710.3
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-25T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 17.0,
+        "dew_c": 13.8,
+        "temp_dew": 3.2,
+        "wind_ms": 1.0,
+        "slp_hpa": 1017.4
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-25T01:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.003379,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-25T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1418.3,
+          "persistence_m": 1000,
+          "probability": 0.003893,
+          "lower_m": 149.2,
+          "upper_m": 2687.4
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-25T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 2119.9,
+          "persistence_m": 1000,
+          "probability": 0.005287,
+          "lower_m": 810.6,
+          "upper_m": 3429.2
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-26T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 17.0,
+        "dew_c": 13.8,
+        "temp_dew": 3.2,
+        "wind_ms": 0.0,
+        "slp_hpa": 1019.0
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-26T01:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1643.8,
+          "persistence_m": 1000,
+          "probability": 0.003379,
+          "lower_m": 643.8,
+          "upper_m": 2643.8
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-26T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1895.2,
+          "persistence_m": 1000,
+          "probability": 0.00407,
+          "lower_m": 626.1,
+          "upper_m": 3164.3
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-26T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 2406.3,
+          "persistence_m": 1000,
+          "probability": 0.005284,
+          "lower_m": 1097.0,
+          "upper_m": 3715.6
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-27T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 17.0,
+        "dew_c": 13.8,
+        "temp_dew": 3.2,
+        "wind_ms": 0.0,
+        "slp_hpa": 1016.4
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-27T01:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.003379,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-27T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1895.2,
+          "persistence_m": 1000,
+          "probability": 0.003986,
+          "lower_m": 626.1,
+          "upper_m": 3164.3
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-27T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 2389.2,
+          "persistence_m": 1000,
+          "probability": 0.005284,
+          "lower_m": 1079.9,
+          "upper_m": 3698.5
+        }
+      ]
+    },
+    {
+      "station": "42492099999",
+      "issue_utc": "2025-02-28T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 19.0,
+        "dew_c": 15.6,
+        "temp_dew": 3.4,
+        "wind_ms": 0.0,
+        "slp_hpa": 1013.2
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-28T01:00:00Z",
+          "actual_m": 1600,
+          "predicted_m": 2000.0,
+          "persistence_m": 1000,
+          "probability": 0.003379,
+          "lower_m": 1000.0,
+          "upper_m": 3000.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-28T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1526.8,
+          "persistence_m": 1000,
+          "probability": 0.003887,
+          "lower_m": 257.6,
+          "upper_m": 2795.9
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-28T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 2335.9,
+          "persistence_m": 1000,
+          "probability": 0.005285,
+          "lower_m": 1026.6,
+          "upper_m": 3645.2
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-01T00:00:00Z",
+      "last_m": 50,
+      "signals": {
+        "temp_c": 9.0,
+        "dew_c": 8.6,
+        "temp_dew": 0.4,
+        "wind_ms": 1.5,
+        "slp_hpa": 1020.2
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-01T01:00:00Z",
+          "actual_m": 300,
+          "predicted_m": 83.8,
+          "persistence_m": 50,
+          "probability": 0.910487,
+          "lower_m": 0.0,
+          "upper_m": 801.5
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-01T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 160.4,
+          "persistence_m": 50,
+          "probability": 0.753355,
+          "lower_m": 0.0,
+          "upper_m": 1293.8
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-01T06:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 731.4,
+          "persistence_m": 50,
+          "probability": 0.010576,
+          "lower_m": 0.0,
+          "upper_m": 2049.9
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-02T00:00:00Z",
+      "last_m": 50,
+      "signals": {
+        "temp_c": 9.2,
+        "dew_c": 8.8,
+        "temp_dew": 0.4,
+        "wind_ms": 2.6,
+        "slp_hpa": 1018.5
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-02T01:00:00Z",
+          "actual_m": 0,
+          "predicted_m": 85.0,
+          "persistence_m": 50,
+          "probability": 0.903965,
+          "lower_m": 0.0,
+          "upper_m": 802.7
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-02T03:00:00Z",
+          "actual_m": 49,
+          "predicted_m": 124.9,
+          "persistence_m": 50,
+          "probability": 0.162296,
+          "lower_m": 0.0,
+          "upper_m": 1258.3
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-02T06:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 751.0,
+          "persistence_m": 50,
+          "probability": 0.01056,
+          "lower_m": 0.0,
+          "upper_m": 2069.6
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-03T00:00:00Z",
+      "last_m": 50,
+      "signals": {
+        "temp_c": 9.0,
+        "dew_c": 9.0,
+        "temp_dew": 0.0,
+        "wind_ms": 0.0,
+        "slp_hpa": 1019.2
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-03T01:00:00Z",
+          "actual_m": 100,
+          "predicted_m": 83.8,
+          "persistence_m": 50,
+          "probability": 0.90942,
+          "lower_m": 0.0,
+          "upper_m": 801.5
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-03T03:00:00Z",
+          "actual_m": 0,
+          "predicted_m": 106.0,
+          "persistence_m": 50,
+          "probability": 0.773563,
+          "lower_m": 0.0,
+          "upper_m": 1239.4
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-03T06:00:00Z",
+          "actual_m": 200,
+          "predicted_m": 674.2,
+          "persistence_m": 50,
+          "probability": 0.010567,
+          "lower_m": 0.0,
+          "upper_m": 1992.8
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-04T00:00:00Z",
+      "last_m": 0,
+      "signals": {
+        "temp_c": 10.0,
+        "dew_c": 10.0,
+        "temp_dew": 0.0,
+        "wind_ms": 0.0,
+        "slp_hpa": null
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-04T01:00:00Z",
+          "actual_m": 0,
+          "predicted_m": 45.2,
+          "persistence_m": 0,
+          "probability": 0.91046,
+          "lower_m": 0.0,
+          "upper_m": 762.9
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-04T03:00:00Z",
+          "actual_m": 0,
+          "predicted_m": 51.1,
+          "persistence_m": 0,
+          "probability": 0.785597,
+          "lower_m": 0.0,
+          "upper_m": 1184.5
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-04T06:00:00Z",
+          "actual_m": 200,
+          "predicted_m": 603.7,
+          "persistence_m": 0,
+          "probability": 0.017223,
+          "lower_m": 0.0,
+          "upper_m": 1922.3
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-05T00:00:00Z",
+      "last_m": 0,
+      "signals": {
+        "temp_c": 10.0,
+        "dew_c": 10.0,
+        "temp_dew": 0.0,
+        "wind_ms": 2.1,
+        "slp_hpa": null
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-05T01:00:00Z",
+          "actual_m": 0,
+          "predicted_m": 45.3,
+          "persistence_m": 0,
+          "probability": 0.910592,
+          "lower_m": 0.0,
+          "upper_m": 763.1
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-05T03:00:00Z",
+          "actual_m": 50,
+          "predicted_m": 50.6,
+          "persistence_m": 0,
+          "probability": 0.717435,
+          "lower_m": 0.0,
+          "upper_m": 1184.0
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-05T06:00:00Z",
+          "actual_m": 200,
+          "predicted_m": 612.5,
+          "persistence_m": 0,
+          "probability": 0.01075,
+          "lower_m": 0.0,
+          "upper_m": 1931.0
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-06T17:00:00Z",
+      "last_m": 1400,
+      "signals": {
+        "temp_c": 12.0,
+        "dew_c": 12.0,
+        "temp_dew": 0.0,
+        "wind_ms": 3.1,
+        "slp_hpa": null
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-06T18:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 986.9,
+          "persistence_m": 1400,
+          "probability": 0.005276,
+          "lower_m": 269.2,
+          "upper_m": 1704.7
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-06T20:00:00Z",
+          "actual_m": 1100,
+          "predicted_m": 1204.0,
+          "persistence_m": 1400,
+          "probability": 0.008242,
+          "lower_m": 70.6,
+          "upper_m": 2337.4
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-06T23:00:00Z",
+          "actual_m": 150,
+          "predicted_m": 842.1,
+          "persistence_m": 1400,
+          "probability": 0.020322,
+          "lower_m": 0.0,
+          "upper_m": 2160.7
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-07T12:00:00Z",
+      "last_m": 500,
+      "signals": {
+        "temp_c": 14.4,
+        "dew_c": 12.2,
+        "temp_dew": 2.2,
+        "wind_ms": 2.1,
+        "slp_hpa": 1017.1
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-07T13:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 648.3,
+          "persistence_m": 500,
+          "probability": 0.005279,
+          "lower_m": 0.0,
+          "upper_m": 1366.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-07T15:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 599.7,
+          "persistence_m": 500,
+          "probability": 0.008448,
+          "lower_m": 0.0,
+          "upper_m": 1733.1
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-07T18:00:00Z",
+          "actual_m": 50,
+          "predicted_m": 456.7,
+          "persistence_m": 500,
+          "probability": 0.283362,
+          "lower_m": 0.0,
+          "upper_m": 1775.3
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-08T00:00:00Z",
+      "last_m": 0,
+      "signals": {
+        "temp_c": 8.0,
+        "dew_c": 8.0,
+        "temp_dew": 0.0,
+        "wind_ms": 1.5,
+        "slp_hpa": null
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-08T01:00:00Z",
+          "actual_m": 100,
+          "predicted_m": 47.4,
+          "persistence_m": 0,
+          "probability": 0.910285,
+          "lower_m": 0.0,
+          "upper_m": 765.2
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-08T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 49.7,
+          "persistence_m": 0,
+          "probability": 0.788003,
+          "lower_m": 0.0,
+          "upper_m": 1183.1
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-08T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 660.9,
+          "persistence_m": 0,
+          "probability": 0.010622,
+          "lower_m": 0.0,
+          "upper_m": 1979.5
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-09T17:00:00Z",
+      "last_m": 1100,
+      "signals": {
+        "temp_c": 12.0,
+        "dew_c": 10.0,
+        "temp_dew": 2.0,
+        "wind_ms": 1.5,
+        "slp_hpa": null
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-09T18:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 898.0,
+          "persistence_m": 1100,
+          "probability": 0.005276,
+          "lower_m": 180.3,
+          "upper_m": 1615.8
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-09T20:00:00Z",
+          "actual_m": 600,
+          "predicted_m": 760.3,
+          "persistence_m": 1100,
+          "probability": 0.008639,
+          "lower_m": 0.0,
+          "upper_m": 1893.7
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-09T23:00:00Z",
+          "actual_m": 0,
+          "predicted_m": 560.9,
+          "persistence_m": 1100,
+          "probability": 0.049469,
+          "lower_m": 0.0,
+          "upper_m": 1879.4
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-10T00:00:00Z",
+      "last_m": 0,
+      "signals": {
+        "temp_c": 10.0,
+        "dew_c": 10.0,
+        "temp_dew": 0.0,
+        "wind_ms": 1.5,
+        "slp_hpa": null
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-10T01:00:00Z",
+          "actual_m": 0,
+          "predicted_m": 46.0,
+          "persistence_m": 0,
+          "probability": 0.909519,
+          "lower_m": 0.0,
+          "upper_m": 763.8
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-10T03:00:00Z",
+          "actual_m": 0,
+          "predicted_m": 71.6,
+          "persistence_m": 0,
+          "probability": 0.225079,
+          "lower_m": 0.0,
+          "upper_m": 1205.0
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-10T06:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 652.1,
+          "persistence_m": 0,
+          "probability": 0.010653,
+          "lower_m": 0.0,
+          "upper_m": 1970.7
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-11T00:00:00Z",
+      "last_m": 200,
+      "signals": {
+        "temp_c": 11.2,
+        "dew_c": 10.8,
+        "temp_dew": 0.4,
+        "wind_ms": 3.6,
+        "slp_hpa": 1019.4
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-11T01:00:00Z",
+          "actual_m": 400,
+          "predicted_m": 290.3,
+          "persistence_m": 200,
+          "probability": 0.00615,
+          "lower_m": 0.0,
+          "upper_m": 1008.1
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-11T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 337.1,
+          "persistence_m": 200,
+          "probability": 0.00836,
+          "lower_m": 0.0,
+          "upper_m": 1470.5
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-11T06:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 748.0,
+          "persistence_m": 200,
+          "probability": 0.010641,
+          "lower_m": 0.0,
+          "upper_m": 2066.6
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-12T17:00:00Z",
+      "last_m": 1400,
+      "signals": {
+        "temp_c": 13.0,
+        "dew_c": 11.0,
+        "temp_dew": 2.0,
+        "wind_ms": 2.6,
+        "slp_hpa": null
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-12T18:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 986.1,
+          "persistence_m": 1400,
+          "probability": 0.005276,
+          "lower_m": 268.3,
+          "upper_m": 1703.9
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-12T20:00:00Z",
+          "actual_m": 400,
+          "predicted_m": 1213.4,
+          "persistence_m": 1400,
+          "probability": 0.008307,
+          "lower_m": 80.0,
+          "upper_m": 2346.8
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-12T23:00:00Z",
+          "actual_m": 50,
+          "predicted_m": 908.1,
+          "persistence_m": 1400,
+          "probability": 0.010716,
+          "lower_m": 0.0,
+          "upper_m": 2226.7
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-13T00:00:00Z",
+      "last_m": 49,
+      "signals": {
+        "temp_c": 11.2,
+        "dew_c": 11.2,
+        "temp_dew": 0.0,
+        "wind_ms": 3.1,
+        "slp_hpa": 1020.1
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-13T01:00:00Z",
+          "actual_m": 50,
+          "predicted_m": 75.6,
+          "persistence_m": 49,
+          "probability": 0.910526,
+          "lower_m": 0.0,
+          "upper_m": 793.3
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-13T03:00:00Z",
+          "actual_m": 50,
+          "predicted_m": 59.1,
+          "persistence_m": 49,
+          "probability": 0.523441,
+          "lower_m": 0.0,
+          "upper_m": 1192.5
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-13T06:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 720.9,
+          "persistence_m": 49,
+          "probability": 0.01063,
+          "lower_m": 0.0,
+          "upper_m": 2039.5
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-14T00:00:00Z",
+      "last_m": 0,
+      "signals": {
+        "temp_c": 10.0,
+        "dew_c": 10.0,
+        "temp_dew": 0.0,
+        "wind_ms": 3.1,
+        "slp_hpa": null
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-14T01:00:00Z",
+          "actual_m": 100,
+          "predicted_m": 45.8,
+          "persistence_m": 0,
+          "probability": 0.906735,
+          "lower_m": 0.0,
+          "upper_m": 763.6
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-14T03:00:00Z",
+          "actual_m": 200,
+          "predicted_m": 58.7,
+          "persistence_m": 0,
+          "probability": 0.090446,
+          "lower_m": 0.0,
+          "upper_m": 1192.0
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-14T06:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 688.2,
+          "persistence_m": 0,
+          "probability": 0.010584,
+          "lower_m": 0.0,
+          "upper_m": 2006.7
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-15T00:00:00Z",
+      "last_m": 50,
+      "signals": {
+        "temp_c": 9.4,
+        "dew_c": 9.4,
+        "temp_dew": 0.0,
+        "wind_ms": 0.0,
+        "slp_hpa": 1021.7
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-15T01:00:00Z",
+          "actual_m": 100,
+          "predicted_m": 83.8,
+          "persistence_m": 50,
+          "probability": 0.907575,
+          "lower_m": 0.0,
+          "upper_m": 801.5
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-15T03:00:00Z",
+          "actual_m": 50,
+          "predicted_m": 144.5,
+          "persistence_m": 50,
+          "probability": 0.7652,
+          "lower_m": 0.0,
+          "upper_m": 1277.9
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-15T06:00:00Z",
+          "actual_m": 200,
+          "predicted_m": 676.2,
+          "persistence_m": 50,
+          "probability": 0.010553,
+          "lower_m": 0.0,
+          "upper_m": 1994.8
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-16T15:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 13.8,
+        "dew_c": 11.9,
+        "temp_dew": 1.9,
+        "wind_ms": 0.0,
+        "slp_hpa": 1023.8
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-16T16:00:00Z",
+          "actual_m": 1500,
+          "predicted_m": 1475.5,
+          "persistence_m": 1000,
+          "probability": 0.005276,
+          "lower_m": 757.7,
+          "upper_m": 2193.3
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-16T18:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 832.8,
+          "persistence_m": 1000,
+          "probability": 0.008176,
+          "lower_m": 0.0,
+          "upper_m": 1966.1
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-16T21:00:00Z",
+          "actual_m": 49,
+          "predicted_m": 511.6,
+          "persistence_m": 1000,
+          "probability": 0.010792,
+          "lower_m": 0.0,
+          "upper_m": 1830.1
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-17T00:00:00Z",
+      "last_m": 0,
+      "signals": {
+        "temp_c": 10.0,
+        "dew_c": 10.0,
+        "temp_dew": 0.0,
+        "wind_ms": 2.6,
+        "slp_hpa": null
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-17T01:00:00Z",
+          "actual_m": 50,
+          "predicted_m": 45.8,
+          "persistence_m": 0,
+          "probability": 0.907749,
+          "lower_m": 0.0,
+          "upper_m": 763.6
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-17T03:00:00Z",
+          "actual_m": 50,
+          "predicted_m": 55.8,
+          "persistence_m": 0,
+          "probability": 0.052221,
+          "lower_m": 0.0,
+          "upper_m": 1189.1
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-17T06:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 651.8,
+          "persistence_m": 0,
+          "probability": 0.010848,
+          "lower_m": 0.0,
+          "upper_m": 1970.3
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-18T00:00:00Z",
+      "last_m": 200,
+      "signals": {
+        "temp_c": 10.8,
+        "dew_c": 10.0,
+        "temp_dew": 0.8,
+        "wind_ms": 2.6,
+        "slp_hpa": 1019.8
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-18T01:00:00Z",
+          "actual_m": 600,
+          "predicted_m": 287.2,
+          "persistence_m": 200,
+          "probability": 0.005833,
+          "lower_m": 0.0,
+          "upper_m": 1004.9
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-18T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 340.5,
+          "persistence_m": 200,
+          "probability": 0.008326,
+          "lower_m": 0.0,
+          "upper_m": 1473.8
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-18T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 710.1,
+          "persistence_m": 200,
+          "probability": 0.01057,
+          "lower_m": 0.0,
+          "upper_m": 2028.6
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-19T00:00:00Z",
+      "last_m": 500,
+      "signals": {
+        "temp_c": 11.8,
+        "dew_c": 11.4,
+        "temp_dew": 0.4,
+        "wind_ms": 0.0,
+        "slp_hpa": 1018.1
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-19T01:00:00Z",
+          "actual_m": 1100,
+          "predicted_m": 746.1,
+          "persistence_m": 500,
+          "probability": 0.005564,
+          "lower_m": 28.4,
+          "upper_m": 1463.9
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-19T03:00:00Z",
+          "actual_m": 200,
+          "predicted_m": 454.6,
+          "persistence_m": 500,
+          "probability": 0.008687,
+          "lower_m": 0.0,
+          "upper_m": 1587.9
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-19T06:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 756.4,
+          "persistence_m": 500,
+          "probability": 0.010574,
+          "lower_m": 0.0,
+          "upper_m": 2075.0
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-20T00:00:00Z",
+      "last_m": 500,
+      "signals": {
+        "temp_c": 13.6,
+        "dew_c": 12.5,
+        "temp_dew": 1.1,
+        "wind_ms": 2.1,
+        "slp_hpa": 1015.7
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-20T01:00:00Z",
+          "actual_m": 600,
+          "predicted_m": 734.8,
+          "persistence_m": 500,
+          "probability": 0.005616,
+          "lower_m": 17.0,
+          "upper_m": 1452.5
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-20T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 488.0,
+          "persistence_m": 500,
+          "probability": 0.010904,
+          "lower_m": 0.0,
+          "upper_m": 1621.4
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-20T06:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 790.7,
+          "persistence_m": 500,
+          "probability": 0.010691,
+          "lower_m": 0.0,
+          "upper_m": 2109.3
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-21T00:00:00Z",
+      "last_m": 500,
+      "signals": {
+        "temp_c": 12.2,
+        "dew_c": 10.7,
+        "temp_dew": 1.5,
+        "wind_ms": 2.6,
+        "slp_hpa": 1014.5
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-21T01:00:00Z",
+          "actual_m": 1100,
+          "predicted_m": 765.5,
+          "persistence_m": 500,
+          "probability": 0.006168,
+          "lower_m": 47.8,
+          "upper_m": 1483.3
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-21T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 479.9,
+          "persistence_m": 500,
+          "probability": 0.008527,
+          "lower_m": 0.0,
+          "upper_m": 1613.3
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-21T06:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 847.4,
+          "persistence_m": 500,
+          "probability": 0.010604,
+          "lower_m": 0.0,
+          "upper_m": 2166.0
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-22T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 11.4,
+        "dew_c": 11.0,
+        "temp_dew": 0.4,
+        "wind_ms": 2.1,
+        "slp_hpa": 1014.3
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-22T01:00:00Z",
+          "actual_m": 1100,
+          "predicted_m": 1131.4,
+          "persistence_m": 1000,
+          "probability": 0.005276,
+          "lower_m": 413.6,
+          "upper_m": 1849.2
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-22T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 831.4,
+          "persistence_m": 1000,
+          "probability": 0.008259,
+          "lower_m": 0.0,
+          "upper_m": 1964.7
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-22T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 916.2,
+          "persistence_m": 1000,
+          "probability": 0.010605,
+          "lower_m": 0.0,
+          "upper_m": 2234.7
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-23T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 14.0,
+        "dew_c": 13.3,
+        "temp_dew": 0.7,
+        "wind_ms": 2.1,
+        "slp_hpa": 1014.6
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-23T01:00:00Z",
+          "actual_m": 1200,
+          "predicted_m": 1557.5,
+          "persistence_m": 1000,
+          "probability": 0.005276,
+          "lower_m": 839.8,
+          "upper_m": 2275.3
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-23T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 943.3,
+          "persistence_m": 1000,
+          "probability": 0.008174,
+          "lower_m": 0.0,
+          "upper_m": 2076.6
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-23T06:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1473.7,
+          "persistence_m": 1000,
+          "probability": 0.010562,
+          "lower_m": 155.1,
+          "upper_m": 2792.3
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-24T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 11.4,
+        "dew_c": 9.8,
+        "temp_dew": 1.6,
+        "wind_ms": 1.5,
+        "slp_hpa": 1015.8
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-24T01:00:00Z",
+          "actual_m": 2500,
+          "predicted_m": 2254.3,
+          "persistence_m": 2000,
+          "probability": 0.005276,
+          "lower_m": 1536.5,
+          "upper_m": 2972.1
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-24T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1372.6,
+          "persistence_m": 2000,
+          "probability": 0.00824,
+          "lower_m": 239.2,
+          "upper_m": 2506.0
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-24T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1698.0,
+          "persistence_m": 2000,
+          "probability": 0.010552,
+          "lower_m": 379.4,
+          "upper_m": 3016.6
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-25T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 10.2,
+        "dew_c": 7.3,
+        "temp_dew": 2.9,
+        "wind_ms": 2.1,
+        "slp_hpa": 1015.6
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-25T01:00:00Z",
+          "actual_m": 2500,
+          "predicted_m": 2261.2,
+          "persistence_m": 2000,
+          "probability": 0.005276,
+          "lower_m": 1543.5,
+          "upper_m": 2979.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-25T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1420.2,
+          "persistence_m": 2000,
+          "probability": 0.008177,
+          "lower_m": 286.8,
+          "upper_m": 2553.6
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-25T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 1815.9,
+          "persistence_m": 2000,
+          "probability": 0.01055,
+          "lower_m": 497.3,
+          "upper_m": 3134.5
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-26T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 10.4,
+        "dew_c": 6.6,
+        "temp_dew": 3.8,
+        "wind_ms": 1.0,
+        "slp_hpa": 1015.4
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-26T01:00:00Z",
+          "actual_m": 3500,
+          "predicted_m": 2889.7,
+          "persistence_m": 2000,
+          "probability": 0.005276,
+          "lower_m": 2172.0,
+          "upper_m": 3607.5
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-26T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1973.1,
+          "persistence_m": 2000,
+          "probability": 0.008174,
+          "lower_m": 839.7,
+          "upper_m": 3106.4
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-26T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 2358.1,
+          "persistence_m": 2000,
+          "probability": 0.010549,
+          "lower_m": 1039.5,
+          "upper_m": 3676.6
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-27T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 9.6,
+        "dew_c": 7.9,
+        "temp_dew": 1.7,
+        "wind_ms": 0.0,
+        "slp_hpa": 1014.7
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-27T01:00:00Z",
+          "actual_m": 3000,
+          "predicted_m": 2623.3,
+          "persistence_m": 2000,
+          "probability": 0.005276,
+          "lower_m": 1905.5,
+          "upper_m": 3341.1
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-27T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1666.1,
+          "persistence_m": 2000,
+          "probability": 0.008217,
+          "lower_m": 532.7,
+          "upper_m": 2799.5
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-27T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1796.9,
+          "persistence_m": 2000,
+          "probability": 0.01055,
+          "lower_m": 478.3,
+          "upper_m": 3115.5
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-28T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 9.4,
+        "dew_c": 7.3,
+        "temp_dew": 2.1,
+        "wind_ms": 0.0,
+        "slp_hpa": 1013.4
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-28T01:00:00Z",
+          "actual_m": 3000,
+          "predicted_m": 2889.8,
+          "persistence_m": 2000,
+          "probability": 0.005276,
+          "lower_m": 2172.0,
+          "upper_m": 3607.6
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-28T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1699.1,
+          "persistence_m": 2000,
+          "probability": 0.008303,
+          "lower_m": 565.8,
+          "upper_m": 2832.5
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-28T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 2061.4,
+          "persistence_m": 2000,
+          "probability": 0.010552,
+          "lower_m": 742.9,
+          "upper_m": 3380.0
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-29T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 10.8,
+        "dew_c": 10.0,
+        "temp_dew": 0.8,
+        "wind_ms": 1.0,
+        "slp_hpa": 1015.4
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-29T01:00:00Z",
+          "actual_m": 1500,
+          "predicted_m": 1288.7,
+          "persistence_m": 1000,
+          "probability": 0.005276,
+          "lower_m": 570.9,
+          "upper_m": 2006.5
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-29T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 850.9,
+          "persistence_m": 1000,
+          "probability": 0.008236,
+          "lower_m": 0.0,
+          "upper_m": 1984.3
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-29T06:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 947.9,
+          "persistence_m": 1000,
+          "probability": 0.010595,
+          "lower_m": 0.0,
+          "upper_m": 2266.4
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-30T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 13.6,
+        "dew_c": 12.5,
+        "temp_dew": 1.1,
+        "wind_ms": 1.5,
+        "slp_hpa": 1012.3
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-30T01:00:00Z",
+          "actual_m": 1100,
+          "predicted_m": 1373.7,
+          "persistence_m": 1000,
+          "probability": 0.005276,
+          "lower_m": 655.9,
+          "upper_m": 2091.5
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-30T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 888.3,
+          "persistence_m": 1000,
+          "probability": 0.008203,
+          "lower_m": 0.0,
+          "upper_m": 2021.7
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-30T06:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 912.3,
+          "persistence_m": 1000,
+          "probability": 0.011263,
+          "lower_m": 0.0,
+          "upper_m": 2230.9
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-01-31T14:00:00Z",
+      "last_m": 1500,
+      "signals": {
+        "temp_c": 19.0,
+        "dew_c": 16.0,
+        "temp_dew": 3.0,
+        "wind_ms": 1.5,
+        "slp_hpa": null
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-01-31T15:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 951.3,
+          "persistence_m": 1500,
+          "probability": 0.005276,
+          "lower_m": 233.6,
+          "upper_m": 1669.1
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-01-31T17:00:00Z",
+          "actual_m": 1300,
+          "predicted_m": 1341.7,
+          "persistence_m": 1500,
+          "probability": 0.008179,
+          "lower_m": 208.3,
+          "upper_m": 2475.0
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-01-31T20:00:00Z",
+          "actual_m": 150,
+          "predicted_m": 1049.1,
+          "persistence_m": 1500,
+          "probability": 0.011093,
+          "lower_m": 0.0,
+          "upper_m": 2367.7
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-01T00:00:00Z",
+      "last_m": 49,
+      "signals": {
+        "temp_c": 12.4,
+        "dew_c": 12.0,
+        "temp_dew": 0.4,
+        "wind_ms": 0.0,
+        "slp_hpa": 1012.8
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-01T01:00:00Z",
+          "actual_m": 50,
+          "predicted_m": 74.5,
+          "persistence_m": 49,
+          "probability": 0.905943,
+          "lower_m": 0.0,
+          "upper_m": 792.3
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-01T03:00:00Z",
+          "actual_m": 50,
+          "predicted_m": 62.1,
+          "persistence_m": 49,
+          "probability": 0.806561,
+          "lower_m": 0.0,
+          "upper_m": 1195.5
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-01T06:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 782.5,
+          "persistence_m": 49,
+          "probability": 0.01088,
+          "lower_m": 0.0,
+          "upper_m": 2101.0
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-02T00:00:00Z",
+      "last_m": 50,
+      "signals": {
+        "temp_c": 13.2,
+        "dew_c": 12.8,
+        "temp_dew": 0.4,
+        "wind_ms": 3.1,
+        "slp_hpa": 1015.2
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-02T01:00:00Z",
+          "actual_m": 150,
+          "predicted_m": 84.0,
+          "persistence_m": 50,
+          "probability": 0.908436,
+          "lower_m": 0.0,
+          "upper_m": 801.8
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-02T03:00:00Z",
+          "actual_m": 50,
+          "predicted_m": 146.9,
+          "persistence_m": 50,
+          "probability": 0.400003,
+          "lower_m": 0.0,
+          "upper_m": 1280.2
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-02T06:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 898.5,
+          "persistence_m": 50,
+          "probability": 0.010585,
+          "lower_m": 0.0,
+          "upper_m": 2217.1
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-03T00:00:00Z",
+      "last_m": 50,
+      "signals": {
+        "temp_c": 11.2,
+        "dew_c": 10.8,
+        "temp_dew": 0.4,
+        "wind_ms": 2.6,
+        "slp_hpa": 1015.1
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-03T01:00:00Z",
+          "actual_m": 150,
+          "predicted_m": 84.0,
+          "persistence_m": 50,
+          "probability": 0.909304,
+          "lower_m": 0.0,
+          "upper_m": 801.8
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-03T03:00:00Z",
+          "actual_m": 200,
+          "predicted_m": 137.8,
+          "persistence_m": 50,
+          "probability": 0.090199,
+          "lower_m": 0.0,
+          "upper_m": 1271.2
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-03T06:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 986.2,
+          "persistence_m": 50,
+          "probability": 0.010596,
+          "lower_m": 0.0,
+          "upper_m": 2304.8
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-04T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 15.0,
+        "dew_c": 9.6,
+        "temp_dew": 5.4,
+        "wind_ms": 1.5,
+        "slp_hpa": 1015.2
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-04T01:00:00Z",
+          "actual_m": 2200,
+          "predicted_m": 2165.6,
+          "persistence_m": 2000,
+          "probability": 0.005276,
+          "lower_m": 1447.8,
+          "upper_m": 2883.4
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-04T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1411.7,
+          "persistence_m": 2000,
+          "probability": 0.008178,
+          "lower_m": 278.3,
+          "upper_m": 2545.0
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-04T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1996.4,
+          "persistence_m": 2000,
+          "probability": 0.010548,
+          "lower_m": 677.8,
+          "upper_m": 3315.0
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-05T00:00:00Z",
+      "last_m": 500,
+      "signals": {
+        "temp_c": 12.8,
+        "dew_c": 11.7,
+        "temp_dew": 1.1,
+        "wind_ms": 1.5,
+        "slp_hpa": 1015.0
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-05T01:00:00Z",
+          "actual_m": 1200,
+          "predicted_m": 785.1,
+          "persistence_m": 500,
+          "probability": 0.005402,
+          "lower_m": 67.3,
+          "upper_m": 1502.9
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-05T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 474.0,
+          "persistence_m": 500,
+          "probability": 0.013268,
+          "lower_m": 0.0,
+          "upper_m": 1607.3
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-05T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1110.7,
+          "persistence_m": 500,
+          "probability": 0.010639,
+          "lower_m": 0.0,
+          "upper_m": 2429.3
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-06T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 12.6,
+        "dew_c": 9.9,
+        "temp_dew": 2.7,
+        "wind_ms": 2.1,
+        "slp_hpa": 1017.7
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-06T01:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1521.0,
+          "persistence_m": 1000,
+          "probability": 0.005276,
+          "lower_m": 803.3,
+          "upper_m": 2238.8
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-06T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 968.4,
+          "persistence_m": 1000,
+          "probability": 0.008175,
+          "lower_m": 0.0,
+          "upper_m": 2101.8
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-06T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1274.4,
+          "persistence_m": 1000,
+          "probability": 0.010557,
+          "lower_m": 0.0,
+          "upper_m": 2593.0
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-07T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 11.0,
+        "dew_c": 6.8,
+        "temp_dew": 4.2,
+        "wind_ms": 3.6,
+        "slp_hpa": 1017.8
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-07T01:00:00Z",
+          "actual_m": 3000,
+          "predicted_m": 2394.9,
+          "persistence_m": 2000,
+          "probability": 0.005276,
+          "lower_m": 1677.1,
+          "upper_m": 3112.6
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-07T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1767.2,
+          "persistence_m": 2000,
+          "probability": 0.008174,
+          "lower_m": 633.8,
+          "upper_m": 2900.6
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-07T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 2430.9,
+          "persistence_m": 2000,
+          "probability": 0.010547,
+          "lower_m": 1112.4,
+          "upper_m": 3749.5
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-08T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 11.0,
+        "dew_c": 6.8,
+        "temp_dew": 4.2,
+        "wind_ms": 2.6,
+        "slp_hpa": 1015.9
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-08T01:00:00Z",
+          "actual_m": 3000,
+          "predicted_m": 2907.2,
+          "persistence_m": 2000,
+          "probability": 0.005276,
+          "lower_m": 2189.5,
+          "upper_m": 3625.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-08T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1996.6,
+          "persistence_m": 2000,
+          "probability": 0.008174,
+          "lower_m": 863.3,
+          "upper_m": 3130.0
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-08T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 2841.2,
+          "persistence_m": 2000,
+          "probability": 0.01055,
+          "lower_m": 1522.6,
+          "upper_m": 4159.8
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-09T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 11.8,
+        "dew_c": 8.6,
+        "temp_dew": 3.2,
+        "wind_ms": 1.0,
+        "slp_hpa": 1015.7
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-09T01:00:00Z",
+          "actual_m": 3200,
+          "predicted_m": 2889.7,
+          "persistence_m": 2000,
+          "probability": 0.005276,
+          "lower_m": 2172.0,
+          "upper_m": 3607.5
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-09T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1920.2,
+          "persistence_m": 2000,
+          "probability": 0.008177,
+          "lower_m": 786.9,
+          "upper_m": 3053.6
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-09T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 2775.3,
+          "persistence_m": 2000,
+          "probability": 0.010549,
+          "lower_m": 1456.7,
+          "upper_m": 4093.8
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-10T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 13.8,
+        "dew_c": 12.3,
+        "temp_dew": 1.5,
+        "wind_ms": 1.5,
+        "slp_hpa": 1014.0
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-10T01:00:00Z",
+          "actual_m": 1800,
+          "predicted_m": 1592.8,
+          "persistence_m": 1000,
+          "probability": 0.005276,
+          "lower_m": 875.0,
+          "upper_m": 2310.6
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-10T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 922.2,
+          "persistence_m": 1000,
+          "probability": 0.00818,
+          "lower_m": 0.0,
+          "upper_m": 2055.6
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-10T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1435.7,
+          "persistence_m": 1000,
+          "probability": 0.010599,
+          "lower_m": 117.2,
+          "upper_m": 2754.3
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-11T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 14.0,
+        "dew_c": 12.2,
+        "temp_dew": 1.8,
+        "wind_ms": 0.0,
+        "slp_hpa": 1014.0
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-11T01:00:00Z",
+          "actual_m": 1800,
+          "predicted_m": 2157.0,
+          "persistence_m": 2000,
+          "probability": 0.005276,
+          "lower_m": 1439.3,
+          "upper_m": 2874.8
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-11T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1379.1,
+          "persistence_m": 2000,
+          "probability": 0.008192,
+          "lower_m": 245.7,
+          "upper_m": 2512.4
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-11T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 2011.3,
+          "persistence_m": 2000,
+          "probability": 0.010562,
+          "lower_m": 692.7,
+          "upper_m": 3329.8
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-12T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 15.5,
+        "dew_c": 12.8,
+        "temp_dew": 2.7,
+        "wind_ms": 2.1,
+        "slp_hpa": 1013.8
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-12T01:00:00Z",
+          "actual_m": 2200,
+          "predicted_m": 1574.3,
+          "persistence_m": 1000,
+          "probability": 0.005276,
+          "lower_m": 856.5,
+          "upper_m": 2292.1
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-12T03:00:00Z",
+          "actual_m": 500,
+          "predicted_m": 933.7,
+          "persistence_m": 1000,
+          "probability": 0.008175,
+          "lower_m": 0.0,
+          "upper_m": 2067.1
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-12T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1874.1,
+          "persistence_m": 1000,
+          "probability": 0.010569,
+          "lower_m": 555.5,
+          "upper_m": 3192.6
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-13T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 13.8,
+        "dew_c": 11.6,
+        "temp_dew": 2.2,
+        "wind_ms": 3.1,
+        "slp_hpa": 1015.3
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-13T01:00:00Z",
+          "actual_m": 3000,
+          "predicted_m": 2644.6,
+          "persistence_m": 2000,
+          "probability": 0.005276,
+          "lower_m": 1926.9,
+          "upper_m": 3362.4
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-13T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1732.8,
+          "persistence_m": 2000,
+          "probability": 0.008177,
+          "lower_m": 599.5,
+          "upper_m": 2866.2
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-13T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 2418.6,
+          "persistence_m": 2000,
+          "probability": 0.010547,
+          "lower_m": 1100.0,
+          "upper_m": 3737.2
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-14T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 12.2,
+        "dew_c": 8.2,
+        "temp_dew": 4.0,
+        "wind_ms": 3.1,
+        "slp_hpa": 1014.4
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-14T01:00:00Z",
+          "actual_m": 3000,
+          "predicted_m": 2644.6,
+          "persistence_m": 2000,
+          "probability": 0.005276,
+          "lower_m": 1926.9,
+          "upper_m": 3362.4
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-14T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1785.9,
+          "persistence_m": 2000,
+          "probability": 0.008177,
+          "lower_m": 652.5,
+          "upper_m": 2919.3
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-14T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 2460.3,
+          "persistence_m": 2000,
+          "probability": 0.010547,
+          "lower_m": 1141.7,
+          "upper_m": 3778.9
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-15T00:00:00Z",
+      "last_m": 4000,
+      "signals": {
+        "temp_c": 13.6,
+        "dew_c": 10.6,
+        "temp_dew": 3.0,
+        "wind_ms": 1.0,
+        "slp_hpa": 1011.1
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-15T01:00:00Z",
+          "actual_m": 3500,
+          "predicted_m": 3232.7,
+          "persistence_m": 4000,
+          "probability": 0.005276,
+          "lower_m": 2514.9,
+          "upper_m": 3950.5
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-15T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1924.6,
+          "persistence_m": 4000,
+          "probability": 0.008184,
+          "lower_m": 791.2,
+          "upper_m": 3058.0
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-15T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 2887.4,
+          "persistence_m": 4000,
+          "probability": 0.010555,
+          "lower_m": 1568.8,
+          "upper_m": 4205.9
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-16T00:00:00Z",
+      "last_m": 1000,
+      "signals": {
+        "temp_c": 14.2,
+        "dew_c": 12.7,
+        "temp_dew": 1.5,
+        "wind_ms": 0.0,
+        "slp_hpa": 1012.6
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-16T01:00:00Z",
+          "actual_m": 2200,
+          "predicted_m": 1489.4,
+          "persistence_m": 1000,
+          "probability": 0.005276,
+          "lower_m": 771.7,
+          "upper_m": 2207.2
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-16T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 936.6,
+          "persistence_m": 1000,
+          "probability": 0.00818,
+          "lower_m": 0.0,
+          "upper_m": 2070.0
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-16T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1206.0,
+          "persistence_m": 1000,
+          "probability": 0.011125,
+          "lower_m": 0.0,
+          "upper_m": 2524.6
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-17T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 15.6,
+        "dew_c": 13.8,
+        "temp_dew": 1.8,
+        "wind_ms": 0.0,
+        "slp_hpa": 1014.9
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-17T01:00:00Z",
+          "actual_m": 3000,
+          "predicted_m": 2889.7,
+          "persistence_m": 2000,
+          "probability": 0.005276,
+          "lower_m": 2172.0,
+          "upper_m": 3607.5
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-17T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1923.6,
+          "persistence_m": 2000,
+          "probability": 0.008178,
+          "lower_m": 790.3,
+          "upper_m": 3057.0
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-17T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 2607.1,
+          "persistence_m": 2000,
+          "probability": 0.010552,
+          "lower_m": 1288.5,
+          "upper_m": 3925.6
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-18T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 17.2,
+        "dew_c": 14.4,
+        "temp_dew": 2.8,
+        "wind_ms": 0.0,
+        "slp_hpa": 1014.6
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-18T01:00:00Z",
+          "actual_m": 2800,
+          "predicted_m": 2498.3,
+          "persistence_m": 2000,
+          "probability": 0.005276,
+          "lower_m": 1780.5,
+          "upper_m": 3216.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-18T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1759.2,
+          "persistence_m": 2000,
+          "probability": 0.008177,
+          "lower_m": 625.8,
+          "upper_m": 2892.6
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-18T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 2033.3,
+          "persistence_m": 2000,
+          "probability": 0.010552,
+          "lower_m": 714.7,
+          "upper_m": 3351.9
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-19T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 14.4,
+        "dew_c": 12.2,
+        "temp_dew": 2.2,
+        "wind_ms": 0.0,
+        "slp_hpa": 1014.0
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-19T01:00:00Z",
+          "actual_m": 3000,
+          "predicted_m": 2498.3,
+          "persistence_m": 2000,
+          "probability": 0.005276,
+          "lower_m": 1780.5,
+          "upper_m": 3216.0
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-19T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1667.1,
+          "persistence_m": 2000,
+          "probability": 0.008177,
+          "lower_m": 533.7,
+          "upper_m": 2800.5
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-19T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 2323.3,
+          "persistence_m": 2000,
+          "probability": 0.010552,
+          "lower_m": 1004.8,
+          "upper_m": 3641.9
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-20T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 16.8,
+        "dew_c": 16.5,
+        "temp_dew": 0.3,
+        "wind_ms": 2.1,
+        "slp_hpa": 1013.1
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-20T01:00:00Z",
+          "actual_m": 3000,
+          "predicted_m": 2496.8,
+          "persistence_m": 2000,
+          "probability": 0.005276,
+          "lower_m": 1779.1,
+          "upper_m": 3214.6
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-20T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1646.5,
+          "persistence_m": 2000,
+          "probability": 0.008177,
+          "lower_m": 513.2,
+          "upper_m": 2779.9
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-20T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 1947.3,
+          "persistence_m": 2000,
+          "probability": 0.010559,
+          "lower_m": 628.7,
+          "upper_m": 3265.9
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-21T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 15.4,
+        "dew_c": 13.6,
+        "temp_dew": 1.8,
+        "wind_ms": 1.5,
+        "slp_hpa": 1017.1
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-21T01:00:00Z",
+          "actual_m": 3500,
+          "predicted_m": 2745.9,
+          "persistence_m": 2000,
+          "probability": 0.005276,
+          "lower_m": 2028.1,
+          "upper_m": 3463.7
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-21T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1768.0,
+          "persistence_m": 2000,
+          "probability": 0.008177,
+          "lower_m": 634.6,
+          "upper_m": 2901.4
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-21T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 2633.3,
+          "persistence_m": 2000,
+          "probability": 0.010552,
+          "lower_m": 1314.8,
+          "upper_m": 3951.9
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-22T00:00:00Z",
+      "last_m": 500,
+      "signals": {
+        "temp_c": 13.8,
+        "dew_c": 13.4,
+        "temp_dew": 0.4,
+        "wind_ms": 2.6,
+        "slp_hpa": 1016.5
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-22T01:00:00Z",
+          "actual_m": 700,
+          "predicted_m": 742.8,
+          "persistence_m": 500,
+          "probability": 0.005594,
+          "lower_m": 25.1,
+          "upper_m": 1460.6
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-22T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 471.7,
+          "persistence_m": 500,
+          "probability": 0.009582,
+          "lower_m": 0.0,
+          "upper_m": 1605.1
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-22T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1105.3,
+          "persistence_m": 500,
+          "probability": 0.010602,
+          "lower_m": 0.0,
+          "upper_m": 2423.9
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-23T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 13.8,
+        "dew_c": 13.1,
+        "temp_dew": 0.7,
+        "wind_ms": 1.5,
+        "slp_hpa": 1017.9
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-23T01:00:00Z",
+          "actual_m": 2500,
+          "predicted_m": 2137.8,
+          "persistence_m": 2000,
+          "probability": 0.005276,
+          "lower_m": 1420.1,
+          "upper_m": 2855.6
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-23T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1206.3,
+          "persistence_m": 2000,
+          "probability": 0.008178,
+          "lower_m": 72.9,
+          "upper_m": 2339.7
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-23T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 2231.6,
+          "persistence_m": 2000,
+          "probability": 0.010552,
+          "lower_m": 913.0,
+          "upper_m": 3550.2
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-24T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 14.0,
+        "dew_c": 14.0,
+        "temp_dew": 0.0,
+        "wind_ms": 1.5,
+        "slp_hpa": 1018.8
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-24T01:00:00Z",
+          "actual_m": 2200,
+          "predicted_m": 2375.6,
+          "persistence_m": 2000,
+          "probability": 0.005276,
+          "lower_m": 1657.8,
+          "upper_m": 3093.3
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-24T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1602.9,
+          "persistence_m": 2000,
+          "probability": 0.008177,
+          "lower_m": 469.5,
+          "upper_m": 2736.3
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-24T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 2125.5,
+          "persistence_m": 2000,
+          "probability": 0.010553,
+          "lower_m": 807.0,
+          "upper_m": 3444.1
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-25T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 15.0,
+        "dew_c": 13.9,
+        "temp_dew": 1.1,
+        "wind_ms": 0.0,
+        "slp_hpa": 1018.0
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-25T01:00:00Z",
+          "actual_m": 3000,
+          "predicted_m": 2747.8,
+          "persistence_m": 2000,
+          "probability": 0.005276,
+          "lower_m": 2030.0,
+          "upper_m": 3465.6
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-25T03:00:00Z",
+          "actual_m": 1000,
+          "predicted_m": 1835.9,
+          "persistence_m": 2000,
+          "probability": 0.008177,
+          "lower_m": 702.5,
+          "upper_m": 2969.2
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-25T06:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 2513.9,
+          "persistence_m": 2000,
+          "probability": 0.010553,
+          "lower_m": 1195.3,
+          "upper_m": 3832.5
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-26T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 19.2,
+        "dew_c": 15.1,
+        "temp_dew": 4.1,
+        "wind_ms": 1.5,
+        "slp_hpa": 1017.8
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-26T01:00:00Z",
+          "actual_m": 3000,
+          "predicted_m": 2747.9,
+          "persistence_m": 2000,
+          "probability": 0.005276,
+          "lower_m": 2030.1,
+          "upper_m": 3465.6
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-26T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1705.2,
+          "persistence_m": 2000,
+          "probability": 0.008177,
+          "lower_m": 571.8,
+          "upper_m": 2838.6
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-26T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 2308.8,
+          "persistence_m": 2000,
+          "probability": 0.010549,
+          "lower_m": 990.2,
+          "upper_m": 3627.4
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-27T00:00:00Z",
+      "last_m": 2000,
+      "signals": {
+        "temp_c": 22.8,
+        "dew_c": 17.7,
+        "temp_dew": 5.1,
+        "wind_ms": 2.1,
+        "slp_hpa": 1014.1
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-27T01:00:00Z",
+          "actual_m": 2800,
+          "predicted_m": 2503.1,
+          "persistence_m": 2000,
+          "probability": 0.005276,
+          "lower_m": 1785.4,
+          "upper_m": 3220.9
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-27T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 1905.0,
+          "persistence_m": 2000,
+          "probability": 0.008177,
+          "lower_m": 771.6,
+          "upper_m": 3038.3
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-27T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 2166.4,
+          "persistence_m": 2000,
+          "probability": 0.010574,
+          "lower_m": 847.8,
+          "upper_m": 3484.9
+        }
+      ]
+    },
+    {
+      "station": "42181099999",
+      "issue_utc": "2025-02-28T00:00:00Z",
+      "last_m": 4000,
+      "signals": {
+        "temp_c": 20.0,
+        "dew_c": 15.5,
+        "temp_dew": 4.5,
+        "wind_ms": 3.1,
+        "slp_hpa": 1010.1
+      },
+      "forecasts": [
+        {
+          "horizon_h": 1,
+          "valid_utc": "2025-02-28T01:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 3232.7,
+          "persistence_m": 4000,
+          "probability": 0.005276,
+          "lower_m": 2514.9,
+          "upper_m": 3950.5
+        },
+        {
+          "horizon_h": 3,
+          "valid_utc": "2025-02-28T03:00:00Z",
+          "actual_m": 2000,
+          "predicted_m": 2047.2,
+          "persistence_m": 4000,
+          "probability": 0.008177,
+          "lower_m": 913.8,
+          "upper_m": 3180.6
+        },
+        {
+          "horizon_h": 6,
+          "valid_utc": "2025-02-28T06:00:00Z",
+          "actual_m": 4000,
+          "predicted_m": 3049.7,
+          "persistence_m": 4000,
+          "probability": 0.010548,
+          "lower_m": 1731.1,
+          "upper_m": 4368.3
+        }
+      ]
+    }
+  ]
+}

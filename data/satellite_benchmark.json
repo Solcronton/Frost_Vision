@@ -1,0 +1,91 @@
+{
+  "sensors": [
+    "aqua",
+    "noaa20",
+    "noaa21",
+    "snpp",
+    "terra"
+  ],
+  "min_lag_days": 2,
+  "periods": {
+    "train": "January\u2013February 2021\u20132023",
+    "validation": "January\u2013February 2024 (coverage only)",
+    "test": "January\u2013February 2025"
+  },
+  "coverage": {
+    "train": {
+      "n": 24348,
+      "image_n": 24348
+    },
+    "validation": {
+      "n": 8614,
+      "image_n": 8614
+    },
+    "test": {
+      "n": 8349,
+      "image_n": 8349
+    }
+  },
+  "metrics": [
+    {
+      "station": "42492099999",
+      "horizon_h": 1,
+      "n": 1394,
+      "positive_n": 25,
+      "station_mae": 290.3353747265524,
+      "fusion_mae": 296.50913140277163,
+      "station_brier": 0.008866851331067032,
+      "fusion_brier": 0.008196184152884775
+    },
+    {
+      "station": "42181099999",
+      "horizon_h": 1,
+      "n": 1399,
+      "positive_n": 91,
+      "station_mae": 295.0572147938866,
+      "fusion_mae": 296.40770818200605,
+      "station_brier": 0.02254350640280998,
+      "fusion_brier": 0.022045203965786152
+    },
+    {
+      "station": "42492099999",
+      "horizon_h": 3,
+      "n": 1389,
+      "positive_n": 25,
+      "station_mae": 385.9787465817731,
+      "fusion_mae": 397.08734828786226,
+      "station_brier": 0.013985478116037864,
+      "fusion_brier": 0.013109497752886709
+    },
+    {
+      "station": "42181099999",
+      "horizon_h": 3,
+      "n": 1393,
+      "positive_n": 91,
+      "station_mae": 456.7705542470869,
+      "fusion_mae": 462.60662619117926,
+      "station_brier": 0.03950840342518884,
+      "fusion_brier": 0.041951700460997686
+    },
+    {
+      "station": "42492099999",
+      "horizon_h": 6,
+      "n": 1385,
+      "positive_n": 25,
+      "station_mae": 498.58370463036306,
+      "fusion_mae": 525.2551976602144,
+      "station_brier": 0.01506262879820311,
+      "fusion_brier": 0.015662776472105826
+    },
+    {
+      "station": "42181099999",
+      "horizon_h": 6,
+      "n": 1389,
+      "positive_n": 91,
+      "station_mae": 616.001813442199,
+      "fusion_mae": 656.2575134334809,
+      "station_brier": 0.045673012046589925,
+      "fusion_brier": 0.05795239495079703
+    }
+  ]
+}

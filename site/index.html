@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FrostVision · Visibility Lab</title><link rel="stylesheet" href="style.css"><script defer src="dashboard-data.js"></script><script defer src="app.js"></script><script defer src="imagery-data.js"></script><script defer src="imagery.js"></script></head><body>
+<header class="shell brand"><span><i class="brand-mark" aria-hidden="true"></i>FROSTVISION</span><span class="tag">HISTORICAL REPLAY</span></header>
+<main class="shell">
+<section class="hero"><div class="radar" aria-hidden="true"></div><div class="hero-copy"><p class="kicker">WINTER VISIBILITY / OBSERVATION LAB</p><h1>How far could<br><em>you see?</em></h1><p>Replay airport visibility in Delhi and Patna. Compare what a forecast predicted with what the station actually recorded.</p><p class="note">Historical station data only. Not live weather, street-level fog, or travel guidance.</p></div></section>
+<p id="status" role="status"></p>
+<section id="dashboard" hidden aria-label="Historical replay">
+<div class="controls"><label>Airport station<select id="station"></select></label><label>Forecast issued (India time)<select id="replay"></select></label><label>Forecast horizon<select id="horizon"></select></label></div>
+<div id="result" aria-live="polite"><p id="verification"></p><div id="cards" class="cards"></div><p id="comparison"></p></div>
+<section class="panel"><h2>Visibility across the replay</h2><p id="chartSummary"></p><div id="chart"></div><div class="scroll"><table><caption>Visibility (metres), risk, and interval by horizon</caption><thead><tr><th>Horizon</th><th>Target (IST)</th><th>Model</th><th>No-change</th><th>Actual</th><th>Below threshold</th><th>Model interval</th></tr></thead><tbody id="windows"></tbody></table></div><p id="windowNote"></p></section>
+<section class="panel" id="satellite" hidden aria-labelledby="satellite-title">
+<h2 id="satellite-title">Satellite image data</h2>
+<p>Browse all 2,619 usable daylight images from the archive around Delhi and Patna. This gallery shows daily images that may have been captured after the selected forecast. The separate model test below uses older images only. Satellite color alone cannot confirm fog.</p>
+<div class="sat-controls"><label>Image year<select id="sat-year"></select></label>
+<label>Available image dates (UTC)<select id="sat-date"></select></label>
+<label>Satellite instrument<select id="sat-sensor"></select></label></div>
+<p id="sat-context" role="status"></p>
+<figure id="sat-figure" class="sat-figure">
+<div class="sat-tile"><img id="sat-image" alt="" width="256" height="256"><span id="sat-marker" class="sat-marker" aria-hidden="true"></span></div>
+<figcaption id="sat-caption"></figcaption>
+</figure>
+<p><a id="sat-source" target="_blank" rel="noopener noreferrer">Open the source in NASA Worldview</a></p>
+</section>
+<section class="panel" id="image-benchmark" hidden>
+<h2>Do older satellite images improve the forecast?</h2>
+<p id="image-bench-summary"></p>
+<div class="scroll"><table><caption>Forecasts with matching images · January–February 2025 · lower is better</caption>
+<thead><tr><th>Horizon</th><th>Rows</th><th>Station only MAE</th><th>With images MAE</th><th>Station only Brier</th><th>With images Brier</th></tr></thead><tbody id="image-bench-rows"></tbody></table></div>
+<p>Both versions are tested on the same rows. MAE is the average miss in metres. Brier measures probability error for visibility below 200 m. This is a separate test from the original replay above.</p>
+</section>
+<section class="panel"><h2>How well did the models do?</h2><p>Mean absolute error (MAE) is the average miss in metres. Lower is better. The no-change baseline repeats the last reading. A lower Brier score means better probability predictions.</p><div class="scroll"><table><caption>Tabular model · selected station</caption><thead><tr><th>Horizon</th><th>Cases</th><th>Model MAE</th><th>No-change MAE</th><th>Brier</th><th>Interval coverage</th></tr></thead><tbody id="metrics"></tbody></table></div><div id="sequence" hidden><div class="scroll"><table><caption>GRU sequence experiment · selected station</caption><thead><tr><th>Horizon</th><th>Cases</th><th>GRU MAE</th><th>No-change MAE</th><th>Brier</th></tr></thead><tbody id="seqRows"></tbody></table></div><p>Both experiments use the same held-out station and horizon cases. Compare the GRU and tabular model on metres and probability separately; a model can be better on one metric and worse on the other.</p></div></section>
+<section class="panel" id="explain" hidden><h2>What the forecast had to work with</h2><p id="signals"></p><p id="importance"></p></section>
+<section class="panel"><h2>What the model can and can’t say</h2><p>The model estimates station visibility from historical observations. Its probability is for visibility below <span id="threshold"></span>, not a diagnosis of fog. Airport observations don’t tell us the condition of individual roads.</p><p>An interval shows a range estimated by the model, not a guarantee. This dashboard displays results exported from Python; it does not retrain the model or call a live weather service.</p></section>
+</section>
+</main><footer class="shell">FrostVision · <a href="https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database">NOAA historical station observations</a></footer></body></html>
