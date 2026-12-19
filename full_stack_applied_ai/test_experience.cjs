@@ -1,55 +1,73 @@
 'use strict';
 const assert = require('node:assert/strict');
 const C = require('../site/experience-core.js');
-
-const science = { replays: [
-  {station:'Delhi',issue_utc:'2025-01-08T00:00:00Z',last_m:0,forecasts:[
-    {horizon_h:1,valid_utc:'2025-01-08T01:00:00Z',actual_m:100,predicted_m:60,persistence_m:0,probability:.8},
-    {horizon_h:3,valid_utc:'2025-01-08T03:00:00Z',actual_m:500,predicted_m:220,persistence_m:0,probability:.4}
-  ]}
-]};
-const deep = {forecasts:[
-  {station:'Delhi',issue_utc:'2025-01-08T00:00:00Z',horizon:1,actual_m:100,predicted_m:120,prob_below_200:.9},
-  {station:'Delhi',issue_utc:'2025-01-08T00:00:00Z',horizon:3,actual_m:999,predicted_m:100,prob_below_200:.9}
-]};
-const indexed = C.indexGru(deep);
-assert.equal(indexed.size, 2);
-const rows = C.matchRows(science,indexed,'Delhi','2025-01-08T00:00:00Z');
-assert.equal(rows.length,2);
-assert.equal(rows[0].gru,120);
-assert.equal(rows[1].gru,null,'do not compare predictions against a mismatched observation');
-assert.equal(rows[1].gruMismatch,true);
-assert.deepEqual(C.outcomes(rows[0]).map(x=>x.name),['GRU','Tabular','No-change']);
-assert.equal(C.chooseScenario(science,'Delhi','2025-01-08T00:00:00Z').last_m,0);
-assert.equal(C.chooseScenario(science,'Unknown','2025-01-08T00:00:00Z'),null);
-assert.ok(C.fogOpacity(20)>C.fogOpacity(4000));
-assert.equal(C.fogOpacity(NaN),0.5);
-assert.deepEqual(C.matchRows(null,new Map(),'Delhi',''),[]);
-console.log('Forecast experience data-matching, guardrails, and visualization logic passed.');
-
+const issue='2025-01-08T00:00:00Z';
+const forecast={horizon_h:1,valid_utc:'2025-01-08T01:00:00Z',actual_m:199,predicted_m:190,
+  persistence_m:0,probability:.8,lower_m:0,upper_m:200};
+const gru={station:'D',issue_utc:issue,horizon:1,actual_m:199,predicted_m:208,prob_below_200:.6,persistence_m:0};
+function fixture(f={},g={}) {
+  return {science:{threshold_m:200,stations:[{id:'D',name:'Delhi'}],
+    replays:[{station:'D',issue_utc:issue,last_m:0,forecasts:[{...forecast,...f}]}]},
+    deep:{forecasts:[{...gru,...g}]}};
+}
+const lookup = p => C.locate(C.prepare(p),'D',issue,1)?.row;
+const r=lookup(fixture());
+assert.equal(r.baseline,0);
+assert.deepEqual(C.evidence(r).closest,['tabular','gru']);
+assert.equal(C.evidence(r).event,true);
+assert.equal(C.evidence({...r,actual:200}).event,false);
+assert.equal(C.evidence(r).crosses,true);
+assert.equal(C.evidence(r).difference,18);
+for(const g of [{station:'B'},{issue_utc:'X'},{horizon:3},{actual_m:200},{persistence_m:1},{threshold_m:1000},{valid_utc:'X'}]){
+  const row=lookup(fixture({},g));
+  assert.equal(row.gru,null);
+  assert.equal(row.gruProbability,null);
+}
+for (const v of [null,undefined,NaN,Infinity,-1,1.1,'0']) {
+  const row=lookup(fixture({probability:v},{prob_below_200:v}));
+  assert.equal(row.tabularProbability,null);
+  assert.equal(row.gruProbability,null);
+}
+for(const f of [{valid_utc:issue},{valid_utc:'2025-02-30T01:00:00Z'},{horizon_h:2},{persistence_m:5}])
+  assert.equal(lookup(fixture(f)),undefined);
+assert.equal(lookup(fixture({lower_m:201})).interval,null);
+assert.equal(lookup(fixture({predicted_m:null})).tabular,null);
+assert.deepEqual(C.outcomes(lookup(fixture({actual_m:null}))),[]);
+const p=fixture();
+p.deep.forecasts.push(gru);
+assert.equal(lookup(p).gruMismatch,true);
+delete p.deep;
+assert.equal(lookup(p).gru,null);
+assert.equal(C.examples(C.prepare(p))[0].selection,null);
+p.science.replays[0].forecasts.push(forecast);
+assert.equal(lookup(p),undefined);
+assert.deepEqual(C.prepare(null),[]);
+assert.deepEqual(C.prepare({science:{threshold_m:1000}}),[]);
+console.log('Identity, duplicates, ties, event boundaries, unavailable values and intervals passed.');
 if (process.argv.includes('--real')) {
-  const fs = require('node:fs');
-  const science = JSON.parse(fs.readFileSync('data/science.json', 'utf8'));
-  const deep = JSON.parse(fs.readFileSync('data/deep.json', 'utf8'));
-  const index = C.indexGru(deep);
-  assert.ok(index.size > 1000, 'expected substantial historical GRU forecast coverage');
-  let matched = 0, unmatched = 0, reviewed = 0;
-  science.replays.forEach(replay => {
-    const rows = C.matchRows(science, index, replay.station, replay.issue_utc);
-    assert.equal(rows.length, replay.forecasts.length);
-    for (const row of rows) {
-      reviewed++;
-      assert.ok(row.actual >= 0);
-      assert.ok(row.tabular >= 0);
-      assert.ok(row.tabularProbability >= 0 && row.tabularProbability <= 1);
-      if (row.gru !== null) matched++;
-      if (row.gruMismatch) unmatched++;
+  const science=require('../data/science.json'), deep=require('../data/deep.json');
+  const groups=C.prepare({science,deep});
+  assert.equal(groups.length,2);
+  assert.equal(deep.forecasts.length,8349);
+  assert.equal(groups.flatMap(g=>g.cases).length,118);
+  let count=0;
+  for(const g of groups){
+    assert.equal(g.metrics.length,3);
+    for(const m of g.metrics) assert.ok([...m.mae,...m.brier].every(Number.isFinite));
+    for (const c of g.cases){
+      assert.deepEqual(c.rows.map(r=>r.horizon),[1,3,6]);
+      for(const row of c.rows) {
+        assert.ok([row.tabular,row.gru,row.baseline,row.actual,...row.interval].every(x=>Number.isFinite(x)&&x>=0));
+        assert.ok([row.tabularProbability,row.gruProbability].every(x=>Number.isFinite(x)&&x>=0&&x<=1));
+        assert.equal(row.gruMismatch,false);
+        count++;
+      }
     }
-  });
-  const delhi = C.chooseScenario(science, '42181099999', '2025-01-08T00:00:00Z');
-  assert.ok(delhi, 'featured historical case must exist');
-  const drows = C.matchRows(science,index,delhi.station,delhi.issue_utc);
-  assert.deepEqual(drows.map(row=>row.horizon),[1,3,6]);
-  console.log('Real exports: checked ' + reviewed + ' replay horizons, ' + matched +
-    ' matched GRU cases, ' + unmatched + ' mismatched observation(s).');
+  }
+  assert.equal(count,354);
+  const examples=C.examples(groups);
+  assert.ok(examples.every(e=>e.selection));
+  assert.equal(examples[0].selection.replay.issue,issue);
+  assert.equal(examples[0].selection.row.actual,100);
+  console.log('All 354 targets matched, six benchmark groups and six scenario shortcuts passed.');
 }
