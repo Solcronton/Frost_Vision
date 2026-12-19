@@ -11,16 +11,16 @@ permissions:
   contents: read
 jobs:
   replay:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - name: Verify the replay and exported observations
@@ -32,9 +32,17 @@ jobs:
           python -m unittest discover -s tests
       - name: Check the packaged site in offline Chromium
         run: |
-          python -m pip install playwright==1.55.0
-          python -m playwright install --with-deps chromium
+          python -m pip install playwright==1.62.0
+          export CHROMIUM_PATH="$(command -v google-chrome)"
           python cloud_website_deployment/package.py
           python -m zipfile -e dist/FrostVision_site.zip "$RUNNER_TEMP/replay"
+          export REPLAY_SCREENSHOTS="$RUNNER_TEMP/screens"
           python tests/browser_smoke.py --site "$RUNNER_TEMP/replay"
           python tests/browser_satellite.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forecast-screens
+          path: ${{ runner.temp }}/screens
+          retention-days: 3
+          if-no-files-found: ignore

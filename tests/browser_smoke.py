@@ -21,6 +21,10 @@ with sync_playwright() as pw:
         el = page.locator
         expect(el("#dashboard")).to_be_visible()
         expect(el("#station option")).to_have_count(2)
+        if os.environ.get("REPLAY_SCREENSHOTS"):
+            folder = Path(os.environ["REPLAY_SCREENSHOTS"])
+            folder.mkdir(parents=True, exist_ok=True)
+            page.screenshot(path=folder / f"replay-{width}.jpg", quality=83, full_page=True)
         expect(el("#replay option")).to_have_count(59)
         expect(el("#distance")).to_contain_text("47.4")
         expect(el("#windows tr")).to_have_count(3)
