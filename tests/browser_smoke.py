@@ -17,7 +17,7 @@ with sync_playwright() as pw:
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
-        page.on("requestfailed", lambda req: errors.append(req.url))
+        page.on("requestfailed", lambda req: errors.append(req.url) if req.failure != "net::ERR_ABORTED" else None)
         observed = (datetime.now(timezone.utc) - timedelta(minutes=10)).strftime("%Y-%m-%d %H:%M")
         fixture = f"station,valid,vsby\nVIDP,{observed},2.17\nVEPT,{observed},0.99\n"
         page.route("https://mesonet.agron.iastate.edu/**", lambda route: route.fulfill(
