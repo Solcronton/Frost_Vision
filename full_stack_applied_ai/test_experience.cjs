@@ -26,3 +26,30 @@ assert.ok(C.fogOpacity(20)>C.fogOpacity(4000));
 assert.equal(C.fogOpacity(NaN),0.5);
 assert.deepEqual(C.matchRows(null,new Map(),'Delhi',''),[]);
 console.log('Forecast experience data-matching, guardrails, and visualization logic passed.');
+
+if (process.argv.includes('--real')) {
+  const fs = require('node:fs');
+  const science = JSON.parse(fs.readFileSync('data/science.json', 'utf8'));
+  const deep = JSON.parse(fs.readFileSync('data/deep.json', 'utf8'));
+  const index = C.indexGru(deep);
+  assert.ok(index.size > 1000, 'expected substantial historical GRU forecast coverage');
+  let matched = 0, unmatched = 0, reviewed = 0;
+  science.replays.forEach(replay => {
+    const rows = C.matchRows(science, index, replay.station, replay.issue_utc);
+    assert.equal(rows.length, replay.forecasts.length);
+    for (const row of rows) {
+      reviewed++;
+      assert.ok(row.actual >= 0);
+      assert.ok(row.tabular >= 0);
+      assert.ok(row.tabularProbability >= 0 && row.tabularProbability <= 1);
+      if (row.gru !== null) matched++;
+      if (row.gruMismatch) unmatched++;
+    }
+  });
+  const delhi = C.chooseScenario(science, '42181099999', '2025-01-08T00:00:00Z');
+  assert.ok(delhi, 'featured historical case must exist');
+  const drows = C.matchRows(science,index,delhi.station,delhi.issue_utc);
+  assert.deepEqual(drows.map(row=>row.horizon),[1,3,6]);
+  console.log('Real exports: checked ' + reviewed + ' replay horizons, ' + matched +
+    ' matched GRU cases, ' + unmatched + ' mismatched observation(s).');
+}
