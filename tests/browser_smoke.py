@@ -1,6 +1,7 @@
 """Offline tests of the real site, including a directory extracted from a release ZIP."""
 import argparse
 import os
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
@@ -17,7 +18,12 @@ with sync_playwright() as pw:
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
         page.on("requestfailed", lambda req: errors.append(req.url))
+        observed = (datetime.now(timezone.utc) - timedelta(minutes=10)).strftime("%Y-%m-%d %H:%M")
+        fixture = f"station,valid,vsby\nVIDP,{observed},2.17\nVEPT,{observed},0.99\n"
+        page.route("https://mesonet.agron.iastate.edu/**", lambda route: route.fulfill(
+            content_type="text/plain", headers={"Access-Control-Allow-Origin": "*"}, body=fixture))
         page.goto(url)
+        expect(page.locator(".recent-card strong")).to_have_count(2)
         el = page.locator
         expect(el("#dashboard")).to_be_visible()
         expect(el("#station option")).to_have_count(2)
@@ -47,6 +53,7 @@ with sync_playwright() as pw:
         expect(el("#legend")).not_to_contain_text("Observed")
         el("#fv-windows button").nth(1).click()
         expect(el("#horizon")).to_have_value("3")
+        el(".replay-evidence > summary").click()
         el("#range").check()
         expect(el("#chart svg line[opacity]")).to_have_count(3)
         el("#chart button").first.press("Enter")
@@ -70,8 +77,9 @@ with sync_playwright() as pw:
         expect(el("#observed")).to_contain_text("300 m")
         expect(el("#models")).to_contain_text("216.2 m")
         expect(el("#comparison")).to_contain_text("False alarm")
-        for summary in el("summary").all():
-            summary.click()
+        for summary in el("summary:visible").all():
+            if summary.is_visible() and not summary.evaluate("e => e.parentElement.open"):
+                summary.click()
         assert el("html").evaluate("e => e.scrollWidth <= e.clientWidth")
         page.goto(url + "?station=42181099999&issue=2025-01-01T00:00:00Z&h=3")
         expect(el("#distance")).to_contain_text("160.4")

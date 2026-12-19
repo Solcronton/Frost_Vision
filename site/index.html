@@ -10,21 +10,27 @@
   <script defer src="dashboard-data.js"></script>
   <script defer src="experience-core.js"></script>
   <script defer src="experience.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js"></script><script defer src="recent-observations.js"></script>
 </head>
 <body id="top">
 <header><div class="shell mast">
   <a class="brand" href="#top"><span aria-hidden="true">❄</span>FrostVision</a>
-  <nav aria-label="Main"><a href="#top">Replay</a><a href="#performance">Performance</a><a href="#archive">Satellite</a><a href="#method">Method</a></nav>
+  <nav aria-label="Main"><a href="#recent">Recent</a><a href="#replay-heading">Replay</a><a href="#performance">Performance</a><a href="#archive">Satellite</a><a href="#method">Method</a></nav>
   <button id="share" disabled><span aria-hidden="true">↗</span> Share replay</button>
 </div></header>
-<main class="shell">
+<main class="shell"><section class="hero"><div class="radar" aria-hidden="true"></div><div class="hero-copy"><p class="kicker">Winter Visibility / Observation Lab</p><h1>How far could<br><em>you see?</em></h1><p>See how far you can see at Delhi and Patna airports, or replay a winter forecast from 2025.</p><p class="note">For exploration, not flight or travel decisions.</p><nav class="view-links" aria-label="Weather views"><a href="#recent">Recent readings</a><a href="#replay-heading">2025 forecast replay</a></nav></div></section><section id="recent" class="panel recent-panel" aria-labelledby="recent-title">
+<h2 id="recent-title">Recent airport visibility</h2>
+<p>Measured visibility, not a model prediction or flight guidance. One recent report is shown per hour when available; reporting times vary.</p>
+<p id="recent-status" role="status" aria-live="polite">Checking for recent airport observations…</p>
+<div id="recent-cards" class="recent-grid"></div>
+<p class="note">Airport METAR reports via <a href="https://mesonet.agron.iastate.edu/request/download.phtml?network=IN_ASOS">Iowa Environmental Mesonet</a>. Times are shown in India Standard Time. These observations are not used in the historical model replay.</p>
+</section>
   <p id="status" role="status" class="loading">Loading historical observations…</p>
   <noscript>Enable JavaScript to explore the archived forecasts.</noscript>
   <input id="copy-url" readonly hidden aria-label="Copy this replay link">
   <div id="dashboard" hidden>
     <div class="intro">
-      <div><h1>Visibility replay</h1><p>Compare winter forecasts with recorded airport conditions. Historical data only.</p></div>
+      <div><h2 id="replay-heading">2025 forecast replay</h2><p>Compare winter forecasts with recorded airport conditions. Historical data only.</p></div>
       <label class="example">Explore a case<select id="example"></select></label>
     </div>
     <div class="controls">
@@ -53,8 +59,7 @@
       </section>
     </div>
     <div class="grid second">
-      <section class="panel">
-        <div class="heading"><h2>Visibility over time</h2><label class="check"><input type="checkbox" id="range"> Show interval</label></div>
+      <details class="panel replay-evidence"><summary>Compare forecast with actual readings</summary><div class="heading"><h2>Visibility over time</h2><label class="check"><input type="checkbox" id="range"> Show interval</label></div>
         <div id="legend"></div>
         <div id="chart"></div>
         <p id="windowNote"></p>
@@ -63,7 +68,7 @@
             <thead><tr><th>Target</th><th>Tabular</th><th>GRU</th><th>Baseline</th><th>Observed</th><th>Below 200 m</th><th>Interval</th></tr></thead>
             <tbody id="windows"></tbody></table></div>
         </details>
-      </section>
+      </details>
       <section class="panel">
         <h2>Forecast evidence</h2>
         <p id="change"></p>
