@@ -1,0 +1,40 @@
+name: Forecast replay
+on:
+  pull_request:
+    paths:
+      - 'site/**'
+      - 'tests/**'
+      - 'full_stack_applied_ai/**'
+      - 'data/**'
+      - '.github/workflows/forecast-replay.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify the replay and exported observations
+        run: |
+          for file in site/*.js; do node --check "$file"; done
+          node full_stack_applied_ai/test_dashboard.cjs --real
+          node full_stack_applied_ai/test_experience.cjs --real
+          python deep_learning/check_integration.py
+          python -m unittest discover -s tests
+      - name: Check the packaged site in offline Chromium
+        run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+          python cloud_website_deployment/package.py
+          python -m zipfile -e dist/FrostVision_site.zip "$RUNNER_TEMP/replay"
+          python tests/browser_smoke.py --site "$RUNNER_TEMP/replay"
+          python tests/browser_satellite.py
