@@ -27,6 +27,14 @@ with sync_playwright() as pw:
             page.screenshot(path=folder / f"replay-{width}.jpg", quality=83, full_page=True)
         expect(el("#replay option")).to_have_count(59)
         expect(el("#distance")).to_contain_text("47.4")
+        expect(el("#overall")).to_contain_text("31.97% lower")
+        page.evaluate("Object.defineProperty(navigator, 'clipboard', {value: undefined, configurable: true})")
+        el("#share").click()
+        expect(el("#copy-url")).to_be_visible()
+        replay_url = el("#copy-url").input_value()
+        assert "station=42181099999" in replay_url and "h=1" in replay_url
+        page.goto(replay_url)
+        expect(el("#distance")).to_contain_text("47.4")
         expect(el("#windows tr")).to_have_count(3)
         expect(el("#windows td:nth-child(5)")).to_have_text(["Hidden"]*3)
         expect(el("#legend")).not_to_contain_text("Observed")
@@ -61,6 +69,7 @@ with sync_playwright() as pw:
         el("#fv-reveal").click()
         expect(el("#observed")).to_contain_text("300 m")
         expect(el("#models")).to_contain_text("216.2 m")
+        expect(el("#comparison")).to_contain_text("False alarm")
         for summary in el("summary").all():
             summary.click()
         assert el("html").evaluate("e => e.scrollWidth <= e.clientWidth")

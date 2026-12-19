@@ -21,6 +21,8 @@ with sync_playwright() as pw:
             p.wait_for_function("document.querySelector('#sat-image').naturalWidth === 256")
             assert p.locator('#sat-sensor option').count()>=1
             assert p.locator('#sat-date option').count()>=10
+        if os.environ.get('REPLAY_SCREENSHOTS'):
+            p.locator('#archive').screenshot(path=Path(os.environ['REPLAY_SCREENSHOTS']) / f"archive-{v['width']}.jpg")
         expect(p.locator('#sat-year option')).to_have_count(6)
         p.locator('#sat-year').select_option('2021')
         expect(p.locator('#sat-caption')).to_contain_text('2021-')

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#090f1c">
   <title>FrostVision · Winter visibility lab</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
   <script defer src="dashboard-data.js"></script>
   <script defer src="experience-core.js"></script>
@@ -73,7 +74,7 @@
     </div>
     <section id="performance" class="panel">
       <div class="heading"><h2>Model performance</h2><select id="metric" aria-label="Comparison metric"><option value="mae">Mean absolute error</option><option value="brier">Brier score</option></select></div>
-      <p id="bench-note"></p><div id="bars"></div><p id="caution"></p>
+      <p id="overall"></p><p id="bench-note"></p><div id="bars"></div><p id="caution"></p>
       <details><summary>All horizons and validation evidence</summary>
         <div class="scroll"><table><caption>Held-out results · January–February 2025</caption>
         <thead><tr><th>Lead</th><th>Cases</th><th>Events</th><th>Tabular MAE</th><th>GRU MAE</th><th>Baseline MAE</th><th>Tabular Brier</th><th>GRU Brier</th><th>Baseline Brier</th><th>F1</th><th>Avg. precision</th><th>Coverage</th><th>Mean width</th></tr></thead>
@@ -107,7 +108,7 @@
       <p id="source"></p>
       <p>We fitted station-specific gradient boosting models and a six-hour GRU sequence model on observations through 2023. We used 2024 for validation, then evaluated January–February 2025. Each replay shows predictions made from one historical issue time. Lines connect discrete estimates. The airport illustration only suggests changes in visibility.</p>
       <p>The baseline repeats the last observation. The models estimate distance and the chance of visibility below 200 m separately. We calibrated tabular probabilities on 2024 data. GRU probabilities are uncalibrated. The interval uses 2024 absolute errors and can miss the actual value.</p>
-      <p>Replays favour low-visibility examples and include one selection per station per UTC day. Case shortcuts illustrate tabular performance, using a 50% cutoff for events. Benchmarks use all eligible test rows. Selecting a case by its outcome can give away part of the answer.</p>
+      <p>Replays favour low-visibility examples and include one selection per station per UTC day. Case shortcuts illustrate forecast performance. False alarms and misses use the tabular probability at a 50% cutoff. Benchmarks use all eligible test rows. Selecting a case by its outcome can give away part of the answer.</p>
       <p>Low visibility alone cannot confirm fog. These historical airport observations cannot establish road conditions or guide travel or aviation decisions.</p>
       <a href="https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database">NOAA Global Hourly ↗</a>
       <a href="https://github.com/Solcronton/Frost_Vision">Source and AI credits ↗</a>

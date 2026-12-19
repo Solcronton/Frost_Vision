@@ -56,6 +56,7 @@
     if (!selection) return;
     const {group,replay,row}=selection;
     const changed=current.replay!==replay;
+    if (selection!==current) status.textContent='';
     current=selection;
     revealed=false;
     $('example').value=example;
@@ -124,6 +125,11 @@
     $('comparison').textContent=visible?(e.ranked.length<2?'Too few estimates to rank.':
       best+(e.closest.length>1?' tied':' was closest')+' with '+meters(e.ranked[0].error)+' error on this case.'):
       'The no-change baseline repeats the last reading of '+meters(r.baseline)+'.';
+    if (visible && valid(r.tabularProbability)) {
+      const called=r.tabularProbability>=.5;
+      const verdict=called===e.event ? 'Correct call' : called ? 'False alarm' : 'Missed event';
+      $('comparison').textContent+=' '+verdict+' at the 50% cutoff (tabular estimate '+percent(r.tabularProbability)+').';
+    }
     $('fv-reveal').disabled=!valid(r.actual);
     $('fv-reveal').textContent=visible?'Hide recorded outcome':'Reveal recorded outcome';
     $('fv-reveal').setAttribute('aria-pressed',String(visible));
@@ -185,15 +191,25 @@
     $('importance').textContent=importance.length?'In 2024 validation, shuffling individual inputs raised +1h MAE by '+
       importance.map(x=>meters(x.mae_increase_m)+' ('+x.feature+')').join(', ')+'. This measures overall model dependence. Individual predictions can differ.':'Validation importance unavailable.';
   }
+  // Use every eligible station/lead group, never the event-enriched replay subset.
+  const metrics=groups.flatMap(g=>g.metrics);
+  if (metrics.length===3*groups.length && metrics.every(m=>valid(m.mae[0]) && valid(m.mae[2]))) {
+    const total=metrics.reduce((n,m)=>n+m.n,0);
+    const weighted=i=>metrics.reduce((n,m)=>n+m.n*m.mae[i],0)/total;
+    const base=weighted(2), tabular=weighted(0);
+    if (base>0) $('overall').textContent='Across '+fmt(total)+' held-out forecasts, tabular MAE was '+
+      meters(tabular)+' versus '+meters(base)+' for no change ('+fmt(Math.abs(1-tabular/base)*100,2)+
+      (tabular<=base?'% lower).':'% higher).');
+  }
   $('metric').onchange=benchmark;
   function render() {
     const {group,replay,row:r}=current;
     $('place').textContent=group.name+' airport  /  Tabular forecast';
-    $('target').textContent='At '+date(r.validTime)+' IST';
+    $('target').textContent='Target · '+date(r.validTime)+' IST';
     $('distance').replaceChildren(node('strong',valid(r.tabular)?fmt(r.tabular):'—'),node('span',valid(r.tabular)?' m':''));
     $('scene').style.setProperty('--mist',valid(r.tabular)?Math.max(.02,.75-Math.log1p(r.tabular)/11):0);
     $('lead').textContent='+'+r.horizon+'h';
-    $('verification').textContent=group.name+' · '+time(r.validTime)+' IST · '+date(r.validTime).split(',')[0];
+    $('verification').textContent=group.name+' · '+date(r.validTime)+' IST';
     const windows=$('fv-windows');
     replay.rows.forEach((f,i)=>{
       const b=windows.children[i] || node('button','');

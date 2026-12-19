@@ -63,6 +63,7 @@ if(process.argv.includes('--real')){
   for(const name of ['science','deep']) assert.deepEqual(JSON.parse(JSON.stringify(data[name])),require('../data/'+name+'.json'));
   const {nodes:d,ctx}=mount(data);
   assert.equal(d.dashboard.hidden,false);
+  assert.match(d.overall.text,/8,349.*31.97% lower/);
   assert.equal(d.station.length,2);
   assert.equal(d.replay.length,59);
   assert.match(d.distance.text,/47.4/);

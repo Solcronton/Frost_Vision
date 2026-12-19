@@ -44,6 +44,7 @@ select{width:100%;padding-right:.4rem;min-width:0;font-weight:500}
 .panel,#scene{border:1px solid var(--line);border-radius:20px;min-width:0;background:var(--panel);padding:1.45rem}
 #scene{min-height:414px;isolation:isolate;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:1.65rem;background:#1e4157}
 canvas,.mist,#scene:after{position:absolute;inset:0;width:100%;height:100%;z-index:-3}
+canvas{object-fit:cover;object-position:73% center}
 .mist{z-index:-2;opacity:var(--mist);transition:opacity .45s;background:linear-gradient(#b0cbd800,#b4ccd8 53%,#b0cbd822)}
 #scene:after{content:"";z-index:-1;background:linear-gradient(90deg,#061527be,transparent 70%),linear-gradient(#13283f35,transparent 46%,#051121c9 96%)}
 .eyebrow{text-transform:uppercase;letter-spacing:.105em;font-size:.73rem}
@@ -99,6 +100,7 @@ dl{display:grid;grid-template-columns:1fr auto;gap:.3rem;margin-bottom:0}
 dd{color:var(--text);text-align:right;margin:0}
 #metric{width:auto}
 #performance,#archive .panel,#method{margin-bottom:1.2rem}
+#overall{color:var(--lime);font-weight:550}
 #bars{display:grid;gap:.75rem;margin:1.2rem 0}
 #bars>div{display:grid;grid-template-columns:6rem 1fr 7rem;gap:1rem;align-items:center;font-size:.88rem}
 #bars strong{text-align:right}
@@ -142,7 +144,11 @@ footer{padding:1rem 0 2rem}
   #bars>div{grid-template-columns:5rem 1fr 5.6rem;gap:.3rem;font-size:.79rem}
   #legend{gap:.6rem}
   #legend span:before,.models tbody th:before{margin-right:4px}
-  #target{font-size:.83rem}
+  #target{font-size:.83rem;text-shadow:0 1px 4px #091525}
+  #scene:after{background:linear-gradient(110deg,#051321bc,transparent 80%),linear-gradient(transparent 55%,#051121bf)}
+  #fv-windows span{line-height:1.5}
+  #fv-windows strong{font-size:clamp(.78rem,3.8vw,1rem)}
+  #place{font-size:.68rem}
   select{padding-left:.55rem;font-size:.82rem}
   .brand{font-size:1.15rem}
   #share{font-size:.8rem;padding:.5rem}
