@@ -1,12 +1,51 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FrostVision · Visibility Lab</title><link rel="stylesheet" href="style.css"><script defer src="dashboard-data.js"></script><script defer src="app.js"></script><script defer src="imagery-data.js"></script><script defer src="imagery.js"></script></head><body>
+<title>FrostVision · Visibility Lab</title><link rel="stylesheet" href="style.css"><script defer src="dashboard-data.js"></script><script defer src="app.js"></script><script defer src="experience-core.js"></script><script defer src="experience.js"></script><script defer src="imagery-data.js"></script><script defer src="imagery.js"></script></head><body>
 <header class="shell brand"><span><i class="brand-mark" aria-hidden="true"></i>FROSTVISION</span><span class="tag">HISTORICAL REPLAY</span></header>
 <main class="shell">
 <section class="hero"><div class="radar" aria-hidden="true"></div><div class="hero-copy"><p class="kicker">WINTER VISIBILITY / OBSERVATION LAB</p><h1>How far could<br><em>you see?</em></h1><p>Replay airport visibility in Delhi and Patna. Compare what a forecast predicted with what the station actually recorded.</p><p class="note">Historical station data only. Not live weather, street-level fog, or travel guidance.</p></div></section>
 <p id="status" role="status"></p>
 <section id="dashboard" hidden aria-label="Historical replay">
 <div class="controls"><label>Airport station<select id="station"></select></label><label>Forecast issued (India time)<select id="replay"></select></label><label>Forecast horizon<select id="horizon"></select></label></div>
+<section id="experience" class="fv-experience panel" aria-labelledby="fv-title">
+  <div class="fv-heading">
+    <div><p class="kicker">INTERACTIVE / HISTORICAL</p><h2 id="fv-title">Could the model see what came next?</h2>
+      <p>Explore one archived forecast, compare model estimates at +1, +3 and +6 hours, then reveal what the station recorded. This is a <strong>historical forecasting experiment</strong>, not a live alert or departure recommendation.</p></div>
+    <button id="fv-featured" type="button" class="fv-featured">Explore Delhi's January 8 fog case</button>
+  </div>
+  <p id="fv-context" class="fv-context" aria-live="polite"></p>
+  <p id="fv-empty" hidden>No matching historical prediction is available for this selection.</p>
+  <div id="fv-content">
+    <div class="fv-topline"><div><span>Last known visibility</span><strong id="fv-last">—</strong></div>
+      <div><span>Selected target time</span><strong id="fv-selected-time">—</strong></div>
+      <div><span>Tabular probability below 200 m</span><strong id="fv-risk">—</strong></div></div>
+    <div class="fv-layout">
+      <div class="fv-illustration">
+        <div id="fv-scene" class="fv-scene" role="img" aria-label="Illustrative visibility scene with a road, distance markers, and variable simulated fog density. Not a realistic physical visibility simulation.">
+          <div class="fv-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="fv-road" aria-hidden="true"></div>
+          <div class="fv-horizon" aria-hidden="true"></div>
+          <div class="fv-fog" aria-hidden="true"></div>
+          <div class="fv-scene-label"><span>Illustrative scene for predicted visibility</span><strong id="fv-scene-distance">—</strong></div>
+        </div>
+        <p class="fv-disclaimer">Visual density is illustrative, not a calibrated distance-to-opacity model. It does not represent conditions on a specific road.</p>
+        <div id="fv-windows" class="fv-windows" aria-label="Select forecast horizon"></div>
+      </div>
+      <div class="fv-analysis">
+        <h3>Compare estimates</h3>
+        <p class="fv-disclaimer">Models are compared only when their historical issue time, horizon and observed target match.</p>
+        <div id="fv-comparison-body"></div>
+        <div class="fv-prob-row"><span>Tabular low-visibility probability</span><strong id="fv-tab-prob">—</strong></div>
+        <div class="fv-prob-row"><span>GRU low-visibility probability</span><strong id="fv-gru-prob">—</strong></div>
+        <div class="fv-reveal-panel">
+          <span>Recorded station visibility</span><strong id="fv-observed">Hidden until reveal</strong>
+          <button id="fv-reveal" type="button" aria-pressed="false">Reveal recorded outcome</button>
+          <p id="fv-outcome" role="status">Inspect the predictions, then reveal the historical observation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <div id="result" aria-live="polite"><p id="verification"></p><div id="cards" class="cards"></div><p id="comparison"></p></div>
 <section class="panel"><h2>Visibility across the replay</h2><p id="chartSummary"></p><div id="chart"></div><div class="scroll"><table><caption>Visibility (metres), risk, and interval by horizon</caption><thead><tr><th>Horizon</th><th>Target (IST)</th><th>Model</th><th>No-change</th><th>Actual</th><th>Below threshold</th><th>Model interval</th></tr></thead><tbody id="windows"></tbody></table></div><p id="windowNote"></p></section>
 <section class="panel" id="satellite" hidden aria-labelledby="satellite-title">
