@@ -1,23 +1,96 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FrostVision · Visibility Lab</title><link rel="stylesheet" href="style.css"><script defer src="dashboard-data.js"></script><script defer src="app.js"></script><script defer src="imagery-data.js"></script><script defer src="imagery.js"></script></head><body>
-<header class="shell brand"><span><i class="brand-mark" aria-hidden="true"></i>FROSTVISION</span><span class="tag">HISTORICAL REPLAY</span></header>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090f1c">
+  <title>FrostVision · Winter visibility lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="dashboard-data.js"></script>
+  <script defer src="experience-core.js"></script>
+  <script defer src="experience.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="top">
+<header><div class="shell mast">
+  <a class="brand" href="#top"><span aria-hidden="true">❄</span>FrostVision</a>
+  <nav aria-label="Main"><a href="#top">Replay</a><a href="#performance">Performance</a><a href="#archive">Satellite</a><a href="#method">Method</a></nav>
+  <button id="share" disabled><span aria-hidden="true">↗</span> Share replay</button>
+</div></header>
 <main class="shell">
-<section class="hero"><div class="radar" aria-hidden="true"></div><div class="hero-copy"><p class="kicker">WINTER VISIBILITY / OBSERVATION LAB</p><h1>How far could<br><em>you see?</em></h1><p>Replay airport visibility in Delhi and Patna. Compare what a forecast predicted with what the station actually recorded.</p><p class="note">Historical station data only. Not live weather, street-level fog, or travel guidance.</p></div></section>
-<p id="status" role="status"></p>
-<section id="dashboard" hidden aria-label="Historical replay">
-<div class="controls"><label>Airport station<select id="station"></select></label><label>Forecast issued (India time)<select id="replay"></select></label><label>Forecast horizon<select id="horizon"></select></label></div>
-<div id="result" aria-live="polite"><p id="verification"></p><div id="cards" class="cards"></div><p id="comparison"></p></div>
-<section class="panel"><h2>Visibility across the replay</h2><p id="chartSummary"></p><div id="chart"></div><div class="scroll"><table><caption>Visibility (metres), risk, and interval by horizon</caption><thead><tr><th>Horizon</th><th>Target (IST)</th><th>Model</th><th>No-change</th><th>Actual</th><th>Below threshold</th><th>Model interval</th></tr></thead><tbody id="windows"></tbody></table></div><p id="windowNote"></p></section>
+  <p id="status" role="status" class="loading">Loading historical observations…</p>
+  <noscript>Enable JavaScript to explore the archived forecasts.</noscript>
+  <input id="copy-url" readonly hidden aria-label="Copy this replay link">
+  <div id="dashboard" hidden>
+    <div class="intro">
+      <div><h1>Visibility replay</h1><p>Compare winter forecasts with recorded airport conditions. Historical data only.</p></div>
+      <label class="example">Explore a case<select id="example"></select></label>
+    </div>
+    <div class="controls">
+      <label>Airport station<select id="station"></select></label>
+      <label>Forecast issued · IST<select id="replay"></select></label>
+      <label>Forecast horizon<select id="horizon"></select></label>
+    </div>
+    <div class="grid">
+      <section id="scene" aria-label="Illustrative airport scene. Haze varies with the tabular forecast.">
+        <canvas aria-hidden="true" width="1400" height="860"></canvas><div class="mist"></div>
+        <div class="readout">
+          <div class="eyebrow" id="place"></div>
+          <div id="distance"></div>
+          <div id="target"></div>
+        </div>
+        <span class="illustration">Illustration</span>
+        <div id="fv-windows" role="group" aria-label="Tabular forecast windows"></div>
+      </section>
+      <section class="panel compare">
+        <div class="heading"><h2>Model comparison</h2><span id="lead"></span></div>
+        <p id="verification" aria-live="polite"></p>
+        <table class="models"><thead><tr><th>Estimate</th><th>Visibility</th><th>Below 200 m</th></tr></thead><tbody id="models"></tbody></table>
+        <p id="gap"></p>
+        <div id="result" aria-live="polite"><strong id="observed"></strong><p id="comparison"></p></div>
+        <button id="fv-reveal" aria-pressed="false">Reveal recorded outcome</button>
+      </section>
+    </div>
+    <div class="grid second">
+      <section class="panel">
+        <div class="heading"><h2>Visibility over time</h2><label class="check"><input type="checkbox" id="range"> Show interval</label></div>
+        <div id="legend"></div>
+        <div id="chart"></div>
+        <p id="windowNote"></p>
+        <details><summary>All forecast values</summary>
+          <div class="scroll"><table><caption>Tabular forecast windows · IST</caption>
+            <thead><tr><th>Target</th><th>Tabular</th><th>GRU</th><th>Baseline</th><th>Observed</th><th>Below 200 m</th><th>Interval</th></tr></thead>
+            <tbody id="windows"></tbody></table></div>
+        </details>
+      </section>
+      <section class="panel">
+        <h2>Forecast evidence</h2>
+        <p id="change"></p>
+        <div class="band"><div class="eyebrow">Tabular interval · nominal 90%</div><strong id="bounds"></strong><p id="coverage"></p></div>
+        <h3 id="completeness"></h3><dl id="signals"></dl>
+        <p id="missing"></p>
+      </section>
+    </div>
+    <section id="performance" class="panel">
+      <div class="heading"><h2>Model performance</h2><select id="metric" aria-label="Comparison metric"><option value="mae">Mean absolute error</option><option value="brier">Brier score</option></select></div>
+      <p id="overall"></p><p id="bench-note"></p><div id="bars"></div><p id="caution"></p>
+      <details><summary>All horizons and validation evidence</summary>
+        <div class="scroll"><table><caption>Held-out results · January–February 2025</caption>
+        <thead><tr><th>Lead</th><th>Cases</th><th>Events</th><th>Tabular MAE</th><th>GRU MAE</th><th>Baseline MAE</th><th>Tabular Brier</th><th>GRU Brier</th><th>Baseline Brier</th><th>F1</th><th>Avg. precision</th><th>Coverage</th><th>Mean width</th></tr></thead>
+        <tbody id="metrics"></tbody></table></div><p id="importance"></p>
+      </details>
+    </section>
+    <div id="archive"><p id="sat-status" role="status">Satellite archive loads as you approach this section.</p>
 <section class="panel" id="satellite" hidden aria-labelledby="satellite-title">
 <h2 id="satellite-title">Satellite image data</h2>
-<p>Browse all 2,619 usable daylight images from the archive around Delhi and Patna. This gallery shows daily images that may have been captured after the selected forecast. The separate model test below uses older images only. Satellite color alone cannot confirm fog.</p>
+<p>Browse daylight images from the archive around Delhi and Patna. This gallery shows daily images that may have been captured after the selected forecast. The separate model test below uses older images only. Satellite color alone cannot confirm fog.</p>
 <div class="sat-controls"><label>Image year<select id="sat-year"></select></label>
 <label>Available image dates (UTC)<select id="sat-date"></select></label>
 <label>Satellite instrument<select id="sat-sensor"></select></label></div>
 <p id="sat-context" role="status"></p>
-<figure id="sat-figure" class="sat-figure">
-<div class="sat-tile"><img id="sat-image" alt="" width="256" height="256"><span id="sat-marker" class="sat-marker" aria-hidden="true"></span></div>
+<p id="tile-status" role="status"></p><figure id="sat-figure" class="sat-figure">
+<div class="sat-tile"><img decoding="async" id="sat-image" alt="" width="256" height="256"><span id="sat-marker" class="sat-marker" aria-hidden="true"></span></div>
 <figcaption id="sat-caption"></figcaption>
 </figure>
 <p><a id="sat-source" target="_blank" rel="noopener noreferrer">Open the source in NASA Worldview</a></p>
@@ -29,8 +102,18 @@
 <thead><tr><th>Horizon</th><th>Rows</th><th>Station only MAE</th><th>With images MAE</th><th>Station only Brier</th><th>With images Brier</th></tr></thead><tbody id="image-bench-rows"></tbody></table></div>
 <p>Both versions are tested on the same rows. MAE is the average miss in metres. Brier measures probability error for visibility below 200 m. This is a separate test from the original replay above.</p>
 </section>
-<section class="panel"><h2>How well did the models do?</h2><p>Mean absolute error (MAE) is the average miss in metres. Lower is better. The no-change baseline repeats the last reading. A lower Brier score means better probability predictions.</p><div class="scroll"><table><caption>Tabular model · selected station</caption><thead><tr><th>Horizon</th><th>Cases</th><th>Model MAE</th><th>No-change MAE</th><th>Brier</th><th>Interval coverage</th></tr></thead><tbody id="metrics"></tbody></table></div><div id="sequence" hidden><div class="scroll"><table><caption>GRU sequence experiment · selected station</caption><thead><tr><th>Horizon</th><th>Cases</th><th>GRU MAE</th><th>No-change MAE</th><th>Brier</th></tr></thead><tbody id="seqRows"></tbody></table></div><p>Both experiments use the same held-out station and horizon cases. Compare the GRU and tabular model on metres and probability separately; a model can be better on one metric and worse on the other.</p></div></section>
-<section class="panel" id="explain" hidden><h2>What the forecast had to work with</h2><p id="signals"></p><p id="importance"></p></section>
-<section class="panel"><h2>What the model can and can’t say</h2><p>The model estimates station visibility from historical observations. Its probability is for visibility below <span id="threshold"></span>, not a diagnosis of fog. Airport observations don’t tell us the condition of individual roads.</p><p>An interval shows a range estimated by the model, not a guarantee. This dashboard displays results exported from Python; it does not retrain the model or call a live weather service.</p></section>
-</section>
-</main><footer class="shell">FrostVision · <a href="https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database">NOAA historical station observations</a></footer></body></html>
+    </div>
+    <section id="method" class="panel">
+      <h2>How the replay works</h2>
+      <p id="source"></p>
+      <p>We fitted station-specific gradient boosting models and a six-hour GRU sequence model on observations through 2023. We used 2024 for validation, then evaluated January–February 2025. Each replay shows predictions made from one historical issue time. Lines connect discrete estimates. The airport illustration only suggests changes in visibility.</p>
+      <p>The baseline repeats the last observation. The models estimate distance and the chance of visibility below 200 m separately. We calibrated tabular probabilities on 2024 data. GRU probabilities are uncalibrated. The interval uses 2024 absolute errors and can miss the actual value.</p>
+      <p>Replays favour low-visibility examples and include one selection per station per UTC day. Case shortcuts illustrate forecast performance. False alarms and misses use the tabular probability at a 50% cutoff. Benchmarks use all eligible test rows. Selecting a case by its outcome can give away part of the answer.</p>
+      <p>Low visibility alone cannot confirm fog. These historical airport observations cannot establish road conditions or guide travel or aviation decisions.</p>
+      <a href="https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database">NOAA Global Hourly ↗</a>
+      <a href="https://github.com/Solcronton/Frost_Vision">Source and AI credits ↗</a>
+    </section>
+  </div>
+</main>
+<footer class="shell">FrostVision · Historical airport observations <a href="#top">Back to top ↑</a></footer>
+</body></html>
